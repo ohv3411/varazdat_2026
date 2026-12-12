@@ -1,1 +1,1633 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Математическая арена Вараздата</title>
 
+
+
+
+
+  <style>
+    /* Тема: спортивно-космическая академия чемпиона для Вараздата (8–9 лет, 3 класс) */
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    .hidden { display: none !important; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; overflow-x: hidden;
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(160deg, #f0f7ff 0%, #e8f1ff 50%, #f5f3ff 100%);
+      min-height: 100vh; color: #1e293b;
+    }
+
+    /* Парящие фоновые иконки */
+    .bg-sparkle {
+      position: fixed; pointer-events: none; z-index: 0; opacity: 0.32;
+      animation: floatSparkle 6.5s ease-in-out infinite;
+    }
+    @keyframes floatSparkle {
+      0%, 100% { transform: translateY(0) scale(1) rotate(0deg); opacity: 0.24; }
+      50% { transform: translateY(-14px) scale(1.14) rotate(10deg); opacity: 0.5; }
+    }
+
+    /* Тактильные 3D-кнопки */
+    .btn-3d {
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease, opacity 0.2s;
+      user-select: none; touch-action: manipulation;
+    }
+    .btn-3d:active:not(:disabled) { transform: translateY(4px); }
+
+    .btn-royal { background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%); box-shadow: 0 5px 0 #1e3a8a, 0 8px 16px rgba(37, 99, 235, 0.28); color: #fff; }
+    .btn-indigo { background: linear-gradient(180deg, #818cf8 0%, #4f46e5 100%); box-shadow: 0 5px 0 #3730a3, 0 8px 16px rgba(79, 70, 229, 0.28); color: #fff; }
+    .btn-teal { background: linear-gradient(180deg, #2dd4bf 0%, #0f766e 100%); box-shadow: 0 5px 0 #115e59, 0 8px 16px rgba(15, 118, 110, 0.28); color: #fff; }
+    .btn-amber { background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%); box-shadow: 0 5px 0 #92400e, 0 8px 16px rgba(217, 119, 6, 0.28); color: #fff; }
+    .btn-gold { background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%); box-shadow: 0 5px 0 #b45309, 0 8px 16px rgba(245, 158, 11, 0.28); color: #451a03; }
+
+    .btn-royal:active:not(:disabled), .btn-indigo:active:not(:disabled),
+    .btn-teal:active:not(:disabled), .btn-amber:active:not(:disabled),
+    .btn-gold:active:not(:disabled) { box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25); }
+
+    .option-btn { text-shadow: 0 2px 0 rgba(0, 0, 0, 0.2); }
+    .btn-option-correct {
+      background: linear-gradient(180deg, #4ade80 0%, #15803d 100%) !important;
+      box-shadow: 0 5px 0 #14532d, 0 0 20px rgba(34, 197, 94, 0.45) !important;
+      color: #fff !important; animation: popBounce 0.4s ease; opacity: 1 !important;
+    }
+    .btn-option-wrong {
+      background: #e2e8f0 !important;
+      box-shadow: 0 3px 0 #cbd5e1 !important;
+      color: #94a3b8 !important; text-shadow: none !important;
+      animation: gentleShake 0.4s ease;
+    }
+    .btn-option-dim { opacity: 0.45; }
+
+    @keyframes popBounce { 0% { transform: scale(1); } 40% { transform: scale(1.07); } 70% { transform: scale(0.97); } 100% { transform: scale(1); } }
+    @keyframes gentleShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 50% { transform: translateX(6px); } 75% { transform: translateX(-4px); } }
+
+    /* Золотая рамка чемпиона */
+    .champion-frame {
+      background: conic-gradient(from 0deg, #fde047, #f59e0b, #fef08a, #d97706, #fde047);
+      padding: 4px; border-radius: 9999px;
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.35);
+    }
+
+    /* Облачко речи */
+    .speech-bubble {
+      position: relative; background: #fff; border: 2px solid #bfdbfe;
+      border-radius: 20px; box-shadow: 0 6px 16px rgba(37, 99, 235, 0.08);
+    }
+    .speech-bubble::before {
+      content: ''; position: absolute; left: -10px; top: 50%; transform: translateY(-50%);
+      border-width: 8px 10px 8px 0; border-style: solid; border-color: transparent #bfdbfe transparent transparent;
+    }
+    .speech-bubble::after {
+      content: ''; position: absolute; left: -7px; top: 50%; transform: translateY(-50%);
+      border-width: 6px 8px 6px 0; border-style: solid; border-color: transparent #fff transparent transparent;
+    }
+
+    /* Пилюли переключения */
+    .pill-btn { transition: all 0.18s ease; touch-action: manipulation; }
+    .pill-active {
+      background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+      color: #fff !important; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3); border-color: transparent;
+    }
+
+    .step { background: #fff; border: 1px solid #dbeafe; border-radius: 12px; padding: 8px 11px; }
+
+    #confettiCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 100; }
+    .milestone-pop { animation: slideDownPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    @keyframes slideDownPop { 0% { transform: translateY(-30px) scale(0.85); opacity: 0; } 100% { transform: translateY(0) scale(1); opacity: 1; } }
+
+    /* Точки прогресса сессии */
+    .dot { width: 12px; height: 12px; border-radius: 9999px; background: #e0e7ff; border: 1.5px solid #c7d2fe; }
+    .dot.first { background: #22c55e; border-color: #15803d; }
+    .dot.second { background: #f59e0b; border-color: #b45309; }
+    .dot.miss { background: #fda4af; border-color: #e11d48; }
+    .dot.now { border-color: #2563eb; box-shadow: 0 0 0 2px #bfdbfe; }
+
+    #nextFill { position: absolute; left: 0; bottom: 0; height: 5px; width: 0; background: rgba(255, 255, 255, 0.78); border-radius: 0 4px 4px 0; }
+    button:focus-visible, label:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
+  
+body{padding:12px 0 32px}body>div.relative{max-width:680px;margin:auto;padding:8px 12px;display:flex;flex-direction:column;gap:12px}button{font:inherit;font-weight:800;cursor:pointer;border:1px solid #c7d2fe;border-radius:14px;padding:10px;min-height:44px}button:disabled{cursor:default}header,section,main,footer{position:relative}header,section,main{background:white;border:1px solid #c7d2fe;border-radius:22px;padding:14px;box-shadow:0 4px 14px #1e40af12}header,header>div,section:has(.champion-frame),main>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header>div>div{padding:6px;background:#eef2ff;border-radius:10px}.champion-frame{width:86px;height:86px}.champion-frame>div{width:100%;height:100%;overflow:hidden;border-radius:50%}.champion-frame img,.champion-frame svg{width:100%;height:100%;object-fit:cover}.speech-bubble{flex:1;min-width:150px;padding:10px}.speech-bubble p{margin:6px 0;font-weight:700}.speech-bubble>div{font-size:12px;color:#2563eb}section:has(.level-pill){display:grid;gap:10px}section:has(.level-pill)>div{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.level-pill,.mode-pill{flex:1;background:#eff6ff;font-size:14px}.mode-pill{min-width:85px}.mode-pill span{display:block;font-size:22px}#progressDots{display:flex;gap:4px;flex-wrap:wrap}#progressLabel{font-weight:800}#adaptChip{margin-left:auto}main{display:flex;flex-direction:column;gap:14px}#questionTag{background:#e0e7ff;padding:7px;border-radius:12px;font-weight:800}#questionDisplay{text-align:center;font-size:clamp(20px,5vw,34px);font-weight:800;overflow-wrap:anywhere}#questionDisplay p{font-size:clamp(17px,4vw,21px);text-align:left;line-height:1.5;margin:0;background:#eff6ff;padding:12px;border-radius:14px}#questionVisual{text-align:center;font-size:36px}#questionVisual svg{width:180px;height:100px}#optionsGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#optionsGrid.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.option-btn{min-height:68px;font-size:clamp(22px,5vw,32px)}#postAnswerActions{display:flex;gap:10px;flex-wrap:wrap}#postAnswerActions button{flex:1}#explanationBox{background:#fffbeb;border:1px solid #fbbf24;border-radius:15px;padding:12px;line-height:1.6}#explanationTitle{font-weight:800}#explanationContent{display:grid;gap:8px}footer{text-align:center;font-size:13px;display:grid;gap:8px;justify-items:center}.bg-sparkle{display:none}#milestoneModal,#parentModal{position:fixed;inset:0;background:#0f172a88;z-index:50;display:flex;align-items:center;justify-content:center;padding:14px}#milestoneModal>div,#parentModal>div{background:white;border-radius:22px;padding:20px;width:min(100%,460px);max-height:90vh;overflow:auto;display:grid;gap:10px}#milestoneModal{text-align:center}#milestoneEmoji{font-size:48px}#parentModal label{display:block;padding:12px;border-radius:12px;text-align:center}table{width:100%;font-size:13px;border-collapse:collapse}td,th{padding:6px;text-align:left;border-bottom:1px solid #ddd}#nextFill{display:none}.learning-note{font-size:14px;color:#334155;background:#eff6ff;border-radius:12px;padding:10px;line-height:1.5}.grid-visual{display:inline-grid;gap:3px;padding:6px}.grid-visual i{width:18px;height:18px;background:#60a5fa;border:1px solid #1d4ed8;border-radius:3px}#practiceInput{width:100%;font:inherit;font-size:24px;padding:12px;border:2px solid #93c5fd;border-radius:12px;text-align:center}#practiceForm{display:flex;gap:8px}#practiceForm input{min-width:0}#practiceForm button{flex-shrink:0} @media(max-width:380px){main,section,header{padding:10px}.mode-pill{min-width:72px}.champion-frame{width:65px;height:65px}} 
+</style>
+</head>
+<body class="relative pb-10">
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Парящие фоновые иконки -->
+  <div class="bg-sparkle text-2xl top-12 left-4" style="animation-delay:0s">⭐</div>
+  <div class="bg-sparkle text-xl top-36 right-5" style="animation-delay:1.5s">🚀</div>
+  <div class="bg-sparkle text-2xl bottom-28 left-6" style="animation-delay:2.5s">🏆</div>
+  <div class="bg-sparkle text-xl bottom-16 right-8" style="animation-delay:3.5s">⚡</div>
+
+  <div class="relative z-10 w-full max-w-xl mx-auto px-3 sm:px-5 pt-3 sm:pt-5 flex flex-col gap-3.5">
+
+    <!-- 1. ШАПКА -->
+    <header class="flex items-center justify-between gap-2 bg-white/90 backdrop-blur-md border-2 border-blue-100 rounded-2xl px-3 py-2 shadow-sm">
+      <div class="flex items-center gap-2 flex-wrap">
+        <div class="flex items-center gap-1 bg-amber-50 border border-amber-200 rounded-xl px-2.5 py-1" title="Звёзды">
+          <span class="text-lg leading-none">⭐</span>
+          <span id="starsCount" class="font-black text-amber-700 text-sm sm:text-base">0</span>
+        </div>
+        <div class="flex items-center gap-1 bg-orange-50 border border-orange-200 rounded-xl px-2.5 py-1" title="Серия верных ответов">
+          <span class="text-lg leading-none">🔥</span>
+          <span id="streakCount" class="font-black text-orange-600 text-sm sm:text-base">0</span>
+        </div>
+        <div id="rankBadge" class="flex items-center gap-1 bg-indigo-50 border border-indigo-200 rounded-xl px-2.5 py-1 text-xs sm:text-sm font-extrabold text-indigo-700">🥉 Юный знаток</div>
+      </div>
+      <button id="soundToggleBtn" type="button" aria-label="Включить или выключить звук"
+        class="w-11 h-11 flex items-center justify-center rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-xl transition active:scale-95 shrink-0">🔊</button>
+    </header>
+
+    <!-- 2. ГЕРОЙ: ВАРАЗДАТ -->
+    <section class="flex items-center gap-3 sm:gap-4 bg-white/90 backdrop-blur-md border-2 border-blue-200/80 rounded-3xl p-3 sm:p-4 shadow-md">
+      <div class="relative shrink-0">
+        <div class="absolute -top-4 left-1/2 -translate-x-1/2 text-2xl sm:text-3xl drop-shadow-sm select-none pointer-events-none z-20">🏆</div>
+        <div class="champion-frame w-20 h-20 sm:w-24 sm:h-24 relative">
+          <div class="w-full h-full rounded-full overflow-hidden bg-gradient-to-b from-sky-50 to-indigo-100 flex items-center justify-center relative">
+            <img id="heroPhotoImg" src="data:image/webp;base64,UklGRiwFAABXRUJQVlA4WAoAAAAgAAAAfAAAWgAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggPgMAAPAXAJ0BKn0AWwA+nUabSKWkIqgut0nZABOJZQDNpgRMji4R8e/LmfzX2pBbtmtmSdHbdwSWuBqKYk2gmsYBkaK9kwtSvn8uce1Wr32f91tG0xI4Q33QhI6cmblxw0lzbRz1N9F9AfDHLMkMb5Ald6NOWjbCyL2yP+U2Ae8HOjmvmsBWL56QFXNSMqn9KayproorRZAmE1XZvM1d3m4EtKycQ1n++1w32T901JLH2DEOSGnrvWCY4lP0d2TYJreCRNAYpvFvgDYAAP7K1EN8FePfC92s5nUS83rXCpPubkn6opMNUsjIeeKNMk4R37RkEACuF3jxDwZUQCTXcwbxJFp9MxWIPPzEvKoW7dSsn1hRjeBkOEfv3kfmKBLpR90cnb1BTN6RCmLPMxcm9SeHqiyNNygofIuv73Xpkf5sSgnbOna8IFs4Sswc+P/DQkVOJ3ZlKSHhXL7jBzjKh1wHIHAYjrT7/jDa5swnuMKDr9dFWAdoY+rWshawB+xZ/XEAOc3sw0QYmRYZ615U5rdOsVYdb1rFoUg7hLnuJLzeXxRcMtZgcgZPmmNw2zoi63Usrijf5zUFdUvyoMKIZOaRDh6RoLFV6DCaOGcd+QHv4upb2pNGEjPzqqJL1gwoKFEgaeX6jCUDRAsGgWUaRAy8uBk/3MHqIcnxgNhGd0y3ZLql96NdeiUytAgGyKkx48P0Hnf+5TlGBiXcbxBfZyplMBIsrF4a3nIxSEVtCIXPTnXX3V8utXdBVkNB8NIkDdbvStcVW3nBr0LHctkxMkn/pgZiRAiYHaP7bobiFxyqv66nmwhSXFuNm5W9U90AxBOboJoWAfZHBBJB2Kf5h4Qsj4JreTE41QyAuxl6IFwSpU4Ohq2yxeV20Wg7pwmHclWDZ8c8melMCAv++OCx0kOHOaSXtr3oBC83D2AdSOjKorsiZi+M0azC4oi2WApUBdEKORNNBl/kKGhpt7oSMRN5qVPQu+X2Zl2SzG29+6zMeyKrtetusvA0TBQ29nOMZkD2HzBmMImU551IY5aLua1k5oaj5kPEqvTED9NfmRox0xY//FqHrf/CYPuERhNm9Fm1E0Lx66UHqnXYA8XzIAAA" alt="Вараздат" class="w-full h-full object-cover" />
+            <!-- SVG-портрет-заглушка улыбающегося мальчика с тёмными короткими волосами в белой рубашке -->
+            <svg id="heroFallbackSvg" viewBox="0 0 120 120" class="w-full h-full hidden" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="bgSky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#e0f2fe"/>
+                  <stop offset="100%" stop-color="#c7d2fe"/>
+                </linearGradient>
+              </defs>
+              <rect width="120" height="120" fill="url(#bgSky)"/>
+              <!-- Белая рубашка с воротничком -->
+              <path d="M20 120 C24 92, 40 84, 60 84 C80 84, 96 92, 100 120 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+              <path d="M46 84 L60 99 L74 84" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M46 84 L54 96 L60 91 L66 96 L74 84" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+              <circle cx="60" cy="105" r="2" fill="#94a3b8"/>
+              <circle cx="60" cy="114" r="2" fill="#94a3b8"/>
+              <!-- Шея -->
+              <rect x="52" y="75" width="16" height="14" rx="6" fill="#f6cdb2"/>
+              <!-- Уши -->
+              <circle cx="34" cy="59" r="6" fill="#f6cdb2"/>
+              <circle cx="86" cy="59" r="6" fill="#f6cdb2"/>
+              <!-- Лицо -->
+              <ellipse cx="60" cy="57" rx="25" ry="27" fill="#fde0c8"/>
+              <!-- Тёмные короткие волосы с чёлкой -->
+              <path d="M35 53 C34 33, 45 23, 60 23 C75 23, 86 33, 85 53 C83 44, 78 39, 71 39 L67 44 L63 38 L57 44 L52 38 L46 43 C41 41, 37 46, 35 53 Z" fill="#2b1e1a"/>
+              <!-- Брови -->
+              <path d="M45 48 Q50 45 55 48" fill="none" stroke="#3b2822" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M65 48 Q70 45 75 48" fill="none" stroke="#3b2822" stroke-width="2.2" stroke-linecap="round"/>
+              <!-- Глаза -->
+              <circle cx="50" cy="55" r="3.4" fill="#231714"/>
+              <circle cx="70" cy="55" r="3.4" fill="#231714"/>
+              <circle cx="51.2" cy="53.8" r="1.1" fill="#ffffff"/>
+              <circle cx="71.2" cy="53.8" r="1.1" fill="#ffffff"/>
+              <!-- Румянец и улыбка -->
+              <circle cx="43" cy="63" r="4" fill="#fca5a5" opacity="0.45"/>
+              <circle cx="77" cy="63" r="4" fill="#fca5a5" opacity="0.45"/>
+              <path d="M51 67 Q60 74 69 67" fill="none" stroke="#b94a5a" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="speech-bubble flex-1 px-3.5 py-2.5 sm:px-4 sm:py-3">
+        <div class="text-[11px] font-extrabold tracking-wide text-blue-600 uppercase mb-0.5">Математическая арена Вараздата</div>
+        <p id="heroMessage" aria-live="polite" class="text-sm sm:text-base font-bold text-slate-800 leading-snug">Привет, Вараздат! 🚀 Готов к победам?</p>
+      </div>
+    </section>
+
+    <!-- 3. УРОВЕНЬ / РЕЖИМ / ПРОГРЕСС -->
+    <section class="flex flex-col gap-2">
+      <!-- Уровни сложности -->
+      <div class="flex items-center gap-1.5 bg-white/85 border border-blue-100 rounded-2xl p-1.5 shadow-sm">
+        <button data-level="1" class="level-pill pill-btn flex-1 min-h-[44px] px-2 rounded-xl text-xs sm:text-sm font-extrabold text-slate-700 border border-transparent hover:bg-blue-50">🌱 Базовый</button>
+        <button data-level="2" class="level-pill pill-btn flex-1 min-h-[44px] px-2 rounded-xl text-xs sm:text-sm font-extrabold text-slate-700 border border-transparent hover:bg-blue-50">🚀 Повышенный</button>
+        <button data-level="3" class="level-pill pill-btn flex-1 min-h-[44px] px-2 rounded-xl text-xs sm:text-sm font-extrabold text-slate-700 border border-transparent hover:bg-blue-50">🏆 Задачи со звёздочкой</button>
+      </div>
+
+      <!-- Режимы -->
+      <div class="grid grid-cols-3 sm:grid-cols-5 gap-1.5 bg-white/85 border border-indigo-100 rounded-2xl p-1.5 shadow-sm">
+        <button data-mode="mixed" class="mode-pill pill-btn min-h-[50px] px-1 rounded-xl text-xs sm:text-[13px] font-extrabold text-slate-700 border border-transparent hover:bg-indigo-50 flex flex-col items-center justify-center leading-tight"><span class="text-lg">🎲</span>Микс</button>
+        <button data-mode="arithmetic" class="mode-pill pill-btn min-h-[50px] px-1 rounded-xl text-xs sm:text-[13px] font-extrabold text-slate-700 border border-transparent hover:bg-indigo-50 flex flex-col items-center justify-center leading-tight"><span class="text-lg">✖️</span>Счёт</button>
+        <button data-mode="equations" class="mode-pill pill-btn min-h-[50px] px-1 rounded-xl text-xs sm:text-[13px] font-extrabold text-slate-700 border border-transparent hover:bg-indigo-50 flex flex-col items-center justify-center leading-tight"><span class="text-lg">🔍</span>Уравнения</button>
+        <button data-mode="word" class="mode-pill pill-btn min-h-[50px] px-1 rounded-xl text-xs sm:text-[13px] font-extrabold text-slate-700 border border-transparent hover:bg-indigo-50 flex flex-col items-center justify-center leading-tight"><span class="text-lg">📖</span>Задачи</button>
+        <button data-mode="geometry" class="mode-pill pill-btn min-h-[50px] px-1 rounded-xl text-xs sm:text-[13px] font-extrabold text-slate-700 border border-transparent hover:bg-indigo-50 flex flex-col items-center justify-center leading-tight col-span-2 sm:col-span-1"><span class="text-lg">📐</span>Геометрия и доли</button>
+      </div>
+
+      <!-- Прогресс сессии -->
+      <div class="flex items-center justify-between gap-2 bg-white/80 border border-blue-100 rounded-2xl px-3 py-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="progressLabel" class="text-xs sm:text-sm font-black text-indigo-900 whitespace-nowrap">Вопрос 1 / 10</span>
+          <div id="progressDots" class="flex items-center gap-1 flex-wrap"></div>
+        </div>
+        <button id="adaptChip" type="button" title="Автопереход уровня (нажмите, чтобы включить или выключить)"
+          class="shrink-0 min-h-[34px] px-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-extrabold text-emerald-800 active:scale-95 transition">⚡ Авто: ВКЛ</button>
+      </div>
+    </section>
+
+    <!-- 4. КАРТОЧКА ВОПРОСА -->
+    <main class="bg-white/95 backdrop-blur-md border-2 border-indigo-200/80 rounded-3xl p-4 sm:p-6 shadow-lg flex flex-col gap-4">
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <span id="questionTag" class="inline-flex items-center gap-1.5 bg-indigo-100 text-indigo-800 text-xs sm:text-sm font-extrabold px-3 py-1 rounded-full">✖️ Счёт</span>
+        <div class="flex items-center gap-2">
+          <button id="speakBtn" type="button" class="hidden inline-flex items-center gap-1 bg-sky-100 hover:bg-sky-200 text-sky-900 border border-sky-300 text-xs sm:text-sm font-extrabold px-3 min-h-[36px] rounded-full transition active:scale-95">🔈 Прочитать</button>
+          <button id="hintBtn" type="button" class="inline-flex items-center gap-1 bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-xs sm:text-sm font-extrabold px-3 min-h-[36px] rounded-full transition active:scale-95">💡 Подсказка</button>
+        </div>
+      </div>
+
+      <div class="learning-note">Решай в своём темпе. Если трудно — открой подсказку. После ответа можно разобрать решение.</div><div id="questionVisual" class="text-center select-none hidden"></div>
+      <div id="questionDisplay" class="text-center py-1 sm:py-2"></div>
+      <div id="optionsGrid" class="grid grid-cols-2 gap-3 sm:gap-4 mt-1"></div>
+
+      <!-- Кнопки после ответа -->
+      <div id="postAnswerActions" class="hidden flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 pt-2 border-t border-blue-100">
+        <button id="explainBtn" type="button" class="btn-3d btn-gold min-h-[52px] px-4 py-2.5 rounded-2xl font-black text-sm sm:text-base flex items-center justify-center gap-2">📖 Объяснение</button>
+        <button id="nextQuestionBtn" type="button" class="btn-3d btn-royal relative overflow-hidden min-h-[54px] flex-1 px-5 py-3 rounded-2xl font-black text-base sm:text-lg flex items-center justify-center gap-2">
+          Дальше ➡️<span id="nextFill"></span>
+        </button>
+      </div>
+
+      <!-- Блок подсказки / объяснения -->
+      <div id="explanationBox" class="hidden bg-gradient-to-br from-amber-50 via-white to-blue-50 border-2 border-amber-200 rounded-2xl p-3.5 sm:p-4 text-sm sm:text-base text-slate-800 shadow-inner">
+        <div class="flex items-center gap-1.5 font-black text-amber-700 mb-2">
+          <span id="explanationIcon">💡</span><span id="explanationTitle">Подсказка для Вараздата</span>
+        </div>
+        <div id="explanationContent" class="flex flex-col gap-2 leading-relaxed"></div>
+      </div>
+    </main>
+
+    <!-- 5. МОДАЛЬНЫЕ ОКНА -->
+    <div id="milestoneModal" class="hidden fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="milestone-pop bg-white border-4 border-amber-300 rounded-3xl p-6 max-w-sm w-full text-center shadow-2xl flex flex-col items-center gap-3">
+        <div id="milestoneEmoji" class="text-5xl">🏆🎉⭐</div>
+        <h2 id="milestoneTitle" class="text-xl sm:text-2xl font-black text-blue-700">Молодец, Вараздат!</h2>
+        <p id="milestoneText" class="text-sm sm:text-base font-bold text-slate-700"></p>
+        <button id="closeMilestoneBtn" type="button" class="btn-3d btn-indigo w-full min-h-[54px] mt-2 rounded-2xl font-black text-base">Продолжить игру 🚀</button>
+      </div>
+    </div>
+
+    <div id="parentModal" class="hidden fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="milestone-pop bg-white border-2 border-blue-200 rounded-3xl p-5 max-w-md w-full shadow-2xl flex flex-col gap-3 max-h-[92vh] overflow-y-auto">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-lg font-black text-slate-900">⚙️ Панель для родителей</h2>
+          <button id="closeParentBtn" type="button" class="w-11 h-11 rounded-xl bg-blue-50 border border-blue-200 text-lg font-bold" aria-label="Закрыть">✕</button>
+        </div>
+        <div id="parentStats" class="text-sm text-slate-800"></div>
+        <div class="flex flex-col gap-2 pt-2 border-t border-blue-100">
+          <label for="photoUploadInput" class="btn-3d btn-royal min-h-[48px] rounded-2xl font-extrabold text-sm flex items-center justify-center gap-2 cursor-pointer">📷 Загрузить фото Вараздата</label>
+          <input id="photoUploadInput" type="file" accept="image/*" class="hidden" />
+          <p class="text-xs text-slate-500">Фото обрезается в квадрат 256×256 и хранится только в браузере этого устройства.</p>
+          <button id="resetBtn" type="button" class="min-h-[44px] rounded-2xl border-2 border-rose-200 text-rose-700 font-extrabold text-sm hover:bg-rose-50">Сбросить звёзды и статистику</button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="text-center text-xs text-slate-500 font-bold pt-1 flex flex-col items-center gap-2">
+      <span>Создано для чемпиона Вараздата · 3 класс · тренировка и повторение 🚀🏆</span>
+      <button id="parentBtn" type="button" class="min-h-[36px] px-3 rounded-xl border border-blue-200 bg-white/80 text-slate-700 font-extrabold select-none" style="touch-action:none">⚙️ Для родителей</button>
+    </footer>
+  </div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    /* =========================================================================
+       1. СОСТОЯНИЕ И ХРАНИЛИЩЕ
+       ========================================================================= */
+    const STORAGE_KEY = 'varazdat_math_arena_v1';
+    const PHOTO_KEY = 'varazdat_custom_photo_v2';
+    const SESSION_LEN = 10;
+    const CATS = ['arithmetic', 'equations', 'word', 'geometry'];
+    const CAT_NAMES = {
+      arithmetic: 'Счёт и порядок действий',
+      equations: 'Уравнения и сравнения',
+      word: 'Текстовые задачи',
+      geometry: 'Геометрия, величины и доли'
+    };
+
+    const blankStats = () => Object.fromEntries(CATS.map(c => [c, { n: 0, first: 0, second: 0, miss: 0 }]));
+
+    const state = {
+      level: 1, // 1 = Базовый, 2 = Повышенный, 3 = Олимпиадный
+      mode: 'mixed',
+      autoAdapt: true,
+      stars: 0,
+      streak: 0,
+      bestStreak: 0,
+      soundOn: true,
+      recent: [],
+      stats: blankStats(),
+      current: null,
+      attempts: 0,
+      locked: false,
+      session: [],
+      reviewQueue: [],
+      usedStaticIds: new Set()
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const p = JSON.parse(raw);
+        if (typeof p.stars === 'number') state.stars = p.stars;
+        if (typeof p.bestStreak === 'number') state.bestStreak = p.bestStreak;
+        if (typeof p.soundOn === 'boolean') state.soundOn = p.soundOn;
+        if (typeof p.autoAdapt === 'boolean') state.autoAdapt = p.autoAdapt;
+        if ([1, 2, 3].includes(p.level)) state.level = p.level;
+        if (['mixed', ...CATS].includes(p.mode)) state.mode = p.mode;
+        if (p.stats) for (const c of CATS) if (p.stats[c]) Object.assign(state.stats[c], p.stats[c]);
+      } catch (e) { /* localStorage недоступен */ }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          stars: state.stars,
+          bestStreak: state.bestStreak,
+          soundOn: state.soundOn,
+          autoAdapt: state.autoAdapt,
+          level: state.level,
+          mode: state.mode,
+          stats: state.stats
+        }));
+      } catch (e) { /* игнор */ }
+    }
+
+    /* =========================================================================
+       2. DOM-ЭЛЕМЕНТЫ
+       ========================================================================= */
+    const $ = id => document.getElementById(id);
+    const el = {
+      starsCount: $('starsCount'), streakCount: $('streakCount'), rankBadge: $('rankBadge'), soundToggleBtn: $('soundToggleBtn'),
+      heroPhotoImg: $('heroPhotoImg'), heroFallbackSvg: $('heroFallbackSvg'), photoUploadInput: $('photoUploadInput'), heroMessage: $('heroMessage'),
+      questionTag: $('questionTag'), questionVisual: $('questionVisual'), questionDisplay: $('questionDisplay'), optionsGrid: $('optionsGrid'),
+      hintBtn: $('hintBtn'), speakBtn: $('speakBtn'), postAnswerActions: $('postAnswerActions'), explainBtn: $('explainBtn'),
+      nextQuestionBtn: $('nextQuestionBtn'), nextFill: $('nextFill'),
+      explanationBox: $('explanationBox'), explanationIcon: $('explanationIcon'), explanationTitle: $('explanationTitle'), explanationContent: $('explanationContent'),
+      milestoneModal: $('milestoneModal'), milestoneEmoji: $('milestoneEmoji'), milestoneTitle: $('milestoneTitle'), milestoneText: $('milestoneText'), closeMilestoneBtn: $('closeMilestoneBtn'),
+      parentModal: $('parentModal'), parentStats: $('parentStats'), parentBtn: $('parentBtn'), closeParentBtn: $('closeParentBtn'), resetBtn: $('resetBtn'),
+      progressLabel: $('progressLabel'), progressDots: $('progressDots'), adaptChip: $('adaptChip'), confettiCanvas: $('confettiCanvas')
+    };
+
+    /* =========================================================================
+       3. ЗВУК (WEB AUDIO API) И ВИБРАЦИЯ
+       ========================================================================= */
+    let audioCtx = null;
+    function getAudioContext() {
+      if (!audioCtx) {
+        const A = window.AudioContext || window.webkitAudioContext;
+        if (A) { try { audioCtx = new A(); } catch (e) { return null; } }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+
+    function playTone(freq, dur, type = 'sine', off = 0, vol = 0.14) {
+      if (!state.soundOn) return;
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      const now = ctx.currentTime + off;
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      g.gain.setValueAtTime(0.001, now);
+      g.gain.exponentialRampToValueAtTime(vol, now + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+      osc.connect(g); g.connect(ctx.destination);
+      osc.start(now); osc.stop(now + dur + 0.02);
+    }
+
+    const sounds = {
+      click() { playTone(520, 0.06, 'triangle', 0, 0.08); },
+      correct() { playTone(523.25, 0.14, 'sine', 0); playTone(659.25, 0.14, 'sine', 0.08); playTone(783.99, 0.16, 'sine', 0.16); playTone(1046.5, 0.32, 'triangle', 0.24, 0.15); },
+      soft() { playTone(587.33, 0.14, 'sine', 0, 0.12); playTone(783.99, 0.22, 'sine', 0.1, 0.12); },
+      wrong() { playTone(310, 0.18, 'sine', 0, 0.11); playTone(250, 0.24, 'sine', 0.12, 0.10); },
+      fanfare() {
+        [[523.25, 0.13, 0], [659.25, 0.13, 0.11], [783.99, 0.13, 0.22], [1046.5, 0.2, 0.34], [783.99, 0.13, 0.52], [1046.5, 0.45, 0.65]]
+          .forEach(([f, d, t]) => playTone(f, d, 'triangle', t, 0.16));
+      }
+    };
+
+    function buzz(pattern) {
+      try { if (state.soundOn && navigator.vibrate) navigator.vibrate(pattern); } catch (e) {}
+    }
+
+    /* =========================================================================
+       4. КОНФЕТТИ
+       ========================================================================= */
+    let confetti = [], confettiId = null;
+    function sizeCanvas() { el.confettiCanvas.width = window.innerWidth; el.confettiCanvas.height = window.innerHeight; }
+    window.addEventListener('resize', sizeCanvas);
+    sizeCanvas();
+
+    function launchConfetti() {
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      sizeCanvas();
+      const colors = ['#2563eb', '#4f46e5', '#14b8a6', '#f59e0b', '#22c55e', '#f97316', '#38bdf8'];
+      confetti = Array.from({ length: 95 }, () => ({
+        x: Math.random() * el.confettiCanvas.width,
+        y: -20 - Math.random() * 140,
+        w: 7 + Math.random() * 7,
+        h: 5 + Math.random() * 8,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vx: (Math.random() - 0.5) * 4.5,
+        vy: 2.5 + Math.random() * 4.5,
+        rot: Math.random() * Math.PI * 2,
+        vRot: (Math.random() - 0.5) * 0.22
+      }));
+      if (confettiId) cancelAnimationFrame(confettiId);
+      animateConfetti();
+    }
+
+    function animateConfetti() {
+      const ctx = el.confettiCanvas.getContext('2d');
+      ctx.clearRect(0, 0, el.confettiCanvas.width, el.confettiCanvas.height);
+      let alive = false;
+      for (const p of confetti) {
+        p.x += p.vx; p.y += p.vy; p.vy += 0.06; p.rot += p.vRot;
+        if (p.y < el.confettiCanvas.height + 30) {
+          alive = true;
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+          ctx.fillStyle = p.color; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        }
+      }
+      confettiId = alive ? requestAnimationFrame(animateConfetti) : null;
+    }
+
+    /* =========================================================================
+       5. ФОТО ВАРАЗДАТА (с обрезкой 256×256 JPEG)
+       ========================================================================= */
+    function showHeroPhoto(src) {
+      el.heroPhotoImg.src = src;
+      el.heroPhotoImg.classList.remove('hidden');
+      el.heroFallbackSvg.classList.add('hidden');
+    }
+
+    function initHeroAvatar() {
+      try {
+        const saved = localStorage.getItem(PHOTO_KEY);
+        if (saved) { showHeroPhoto(saved); return; }
+      } catch (e) {}
+      el.heroPhotoImg.onload = () => { el.heroPhotoImg.classList.remove('hidden'); el.heroFallbackSvg.classList.add('hidden'); };
+      el.heroPhotoImg.onerror = () => { el.heroPhotoImg.classList.add('hidden'); el.heroFallbackSvg.classList.remove('hidden'); };
+      if (el.heroPhotoImg.complete && el.heroPhotoImg.naturalWidth > 0) el.heroPhotoImg.onload();
+    }
+
+    el.photoUploadInput.addEventListener('change', evt => {
+      const file = evt.target.files && evt.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        const img = new Image();
+        img.onload = () => {
+          const S = 256, side = Math.min(img.width, img.height);
+          const c = document.createElement('canvas'); c.width = S; c.height = S;
+          c.getContext('2d').drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, S, S);
+          const url = c.toDataURL('image/jpeg', 0.85);
+          showHeroPhoto(url);
+          try { localStorage.setItem(PHOTO_KEY, url); } catch (err) {}
+          setHeroMessage('Отличное фото, чемпион Вараздат! 🏆🚀');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+      evt.target.value = '';
+    });
+
+    /* =========================================================================
+       6. РЕПЛИКИ И УТИЛИТЫ
+       ========================================================================= */
+    const WELCOME = [
+      'Привет, Вараздат! 🚀 Готов к математическим победам?',
+      'Добро пожаловать на Арену, чемпион Вараздат! 🏆',
+      'Вперёд, Вараздат! Покажи класс в задачах 3-го класса ⚡'
+    ];
+    const CORRECT = [
+      'Отлично, чемпион Вараздат! 🏆⭐',
+      'В точку, Вараздат! Настоящий профи 🚀',
+      'Браво, Вараздат! Ты справился ⚡',
+      'Супер, Вараздат! Звезда твоя 🌟',
+      'Молодец, Вараздат! Так держать 💪'
+    ];
+    const SECOND_TRY = [
+      'Отлично, Вараздат, исправил ошибку! 💪⭐',
+      'Вот теперь верно, Вараздат! Молодец 🚀',
+      'Со второй попытки — в цель! Так держать ⚡'
+    ];
+    const MISS = [
+      'Ничего страшного, Вараздат! Разберём решение по шагам 📖',
+      'Не расстраивайся, чемпион! Эта задача ещё вернётся, и ты её победишь 🚀',
+      'Хорошая тренировка, Вараздат! Посмотри объяснение ниже 💡'
+    ];
+    const HINT_MSG = [
+      'Держи подсказку, Вараздат! У тебя точно получится 💡',
+      'Смотри на шаги подсказки, чемпион — ответ уже близко 🚀'
+    ];
+
+    const pickRandom = arr => arr[Math.floor(Math.random() * arr.length)];
+    const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+    const shuffle = arr => {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    };
+
+    function setHeroMessage(text) { el.heroMessage.textContent = text; }
+
+    function updateHeaderUI() {
+      el.starsCount.textContent = state.stars;
+      el.streakCount.textContent = state.streak;
+      el.soundToggleBtn.textContent = state.soundOn ? '🔊' : '🔇';
+
+      let rank = '🥉 Юный знаток';
+      if (state.stars >= 100) rank = '🏆 Чемпион математики';
+      else if (state.stars >= 50) rank = '🥇 Знаток 3 класса';
+      else if (state.stars >= 20) rank = '🥈 Мастер счёта';
+      el.rankBadge.textContent = rank;
+
+      el.adaptChip.textContent = state.autoAdapt ? '⚡ Авто: ВКЛ' : '⚡ Авто: ВЫКЛ';
+      el.adaptChip.className = 'shrink-0 min-h-[34px] px-2.5 rounded-xl text-xs font-extrabold active:scale-95 transition border ' +
+        (state.autoAdapt ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-slate-100 border-slate-200 text-slate-600');
+    }
+
+    function renderProgress() {
+      const done = state.session.length;
+      el.progressLabel.textContent = `Вопрос ${Math.min(done + 1, SESSION_LEN)} / ${SESSION_LEN}`;
+      let h = '';
+      for (let i = 0; i < SESSION_LEN; i++) {
+        const r = state.session[i];
+        h += `<span class="dot ${r || (i === done ? 'now' : '')}"></span>`;
+      }
+      el.progressDots.innerHTML = h;
+    }
+
+    /* =========================================================================
+       7. УМНЫЕ ДИСТРАКТОРЫ И ФОРМАТИРОВАНИЕ
+       ========================================================================= */
+    function makeNumOptions(answer, customDistractors = [], minVal = 0) {
+      const ans = Number(answer);
+      const set = new Set([ans]);
+      const add = v => {
+        if (set.size < 4 && Number.isInteger(v) && v >= minVal && v !== ans) set.add(v);
+      };
+      for (const d of customDistractors) add(d);
+      const deltas = shuffle([1, -1, 2, -2, 10, -10, 3, -3, 5, -5, 4, -4, 6, -6]);
+      for (const d of deltas) add(ans + d);
+      let guard = 0;
+      while (set.size < 4 && guard++ < 100) add(ans + randInt(1, 15));
+      return shuffle(Array.from(set)).map(String);
+    }
+
+    const qBox = () => '<span class="inline-block min-w-[42px] px-2 py-0.5 bg-blue-50 border-2 border-dashed border-blue-400 rounded-xl text-blue-600">?</span>';
+    const eqHtml = inner => `<div class="text-[1.85rem] sm:text-4xl font-black text-slate-800 tracking-wide leading-tight">${inner}</div>`;
+    const wordHtml = text => `<p class="text-base sm:text-lg font-bold text-slate-800 leading-relaxed text-left bg-blue-50/70 border border-blue-100 rounded-2xl p-3.5 sm:p-4">${text}</p>`;
+    const stripTags = s => s.replace(/<[^>]+>/g, '');
+
+    function rectSvg(a, b, unit = 'см') {
+      return `<div class="inline-flex items-center justify-center bg-sky-50 border border-sky-200 rounded-2xl px-4 py-2">
+        <svg viewBox="0 0 180 96" class="w-40 h-20" aria-hidden="true">
+          <rect x="30" y="18" width="110" height="58" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+          <text x="85" y="13" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">${a} ${unit}</text>
+          <text x="148" y="52" text-anchor="start" font-size="13" font-weight="800" fill="#1e3a8a">${b} ${unit}</text>
+        </svg>
+      </div>`;
+    }
+
+    function circleSvg(label) {
+      return `<div class="inline-flex items-center justify-center bg-indigo-50 border border-indigo-200 rounded-2xl px-4 py-2">
+        <svg viewBox="0 0 120 96" class="w-28 h-20" aria-hidden="true">
+          <circle cx="60" cy="48" r="34" fill="#e0e7ff" stroke="#4f46e5" stroke-width="3"/>
+          <circle cx="60" cy="48" r="3" fill="#4f46e5"/>
+          <line x1="60" y1="48" x2="94" y2="48" stroke="#ef4444" stroke-width="2.5"/>
+          <text x="77" y="42" text-anchor="middle" font-size="12" font-weight="800" fill="#b91c1c">${label}</text>
+        </svg>
+      </div>`;
+    }
+
+    /* =========================================================================
+       8. ПРОВЕРЕННЫЙ СТАТИЧЕСКИЙ БАНК ЗАДАЧ (3 УРОВНЯ × 4 КАТЕГОРИИ)
+       ========================================================================= */
+    const STATIC_BANK = [
+      // -------------------- УРОВЕНЬ 1: БАЗОВЫЙ --------------------
+      // Счёт
+      { id: 'b_a1', level: 1, category: 'arithmetic', tag: '➕ Сложение до 100',
+        displayHtml: eqHtml(`49 + 38 = ${qBox()}`), answer: '87', options: ['87', '77', '86', '97'],
+        hint: 'Сложи десятки (40 + 30) и единицы (9 + 8), а затем объедини результаты.',
+        explain: '1) 40 + 30 = 70<br>2) 9 + 8 = 17<br>3) 70 + 17 = <b>87</b>' },
+      { id: 'b_a2', level: 1, category: 'arithmetic', tag: '➖ Вычитание до 100',
+        displayHtml: eqHtml(`92 − 57 = ${qBox()}`), answer: '35', options: ['35', '45', '36', '25'],
+        hint: 'Сначала вычти 50 из 92, а потом из результата вычти 7.',
+        explain: '1) 92 − 50 = 42<br>2) 42 − 7 = <b>35</b>' },
+      { id: 'b_a3', level: 1, category: 'arithmetic', tag: '0️⃣ Особые случаи с 0 и 1',
+        displayHtml: eqHtml(`0 · 24 + 1 · 65 = ${qBox()}`), answer: '65', options: ['65', '89', '0', '66'],
+        hint: 'При умножении на 0 всегда получается 0, а при умножении на 1 — само число.',
+        explain: '1) 0 · 24 = 0<br>2) 1 · 65 = 65<br>3) 0 + 65 = <b>65</b>' },
+      { id: 'b_a4', level: 1, category: 'arithmetic', tag: '1️⃣ Особые случаи деления',
+        displayHtml: eqHtml(`73 : 73 + 0 : 13 = ${qBox()}`), answer: '1', options: ['1', '0', '14', '73'],
+        hint: 'Ненулевое число, делённое само на себя, равно 1. Ноль, делённый на любое ненулевое число, равен 0.',
+        explain: '1) 73 : 73 = 1<br>2) 0 : 13 = 0<br>3) 1 + 0 = <b>1</b>' },
+      { id: 'b_a5', level: 1, category: 'arithmetic', tag: '⚡ Порядок действий',
+        displayHtml: eqHtml(`35 − 40 : 8 = ${qBox()}`), answer: '30', options: ['30', '27', '5', '31'],
+        hint: 'Сначала выполняется деление (40 : 8), а потом вычитание.',
+        explain: '1) 40 : 8 = 5<br>2) 35 − 5 = <b>30</b>' },
+      { id: 'b_a6', level: 1, category: 'arithmetic', tag: '⚡ Порядок действий',
+        displayHtml: eqHtml(`76 − (26 + 14) = ${qBox()}`), answer: '36', options: ['36', '64', '46', '34'],
+        hint: 'Первым действием всегда считаем то, что в скобках.',
+        explain: '1) 26 + 14 = 40<br>2) 76 − 40 = <b>36</b>' },
+      { id: 'b_a7', level: 1, category: 'arithmetic', tag: '⚡ Порядок действий',
+        displayHtml: eqHtml(`9 + 81 : 9 = ${qBox()}`), answer: '18', options: ['18', '10', '19', '27'],
+        hint: 'Сначала раздели 81 на 9, а затем прибавь 9.',
+        explain: '1) 81 : 9 = 9<br>2) 9 + 9 = <b>18</b>' },
+      { id: 'b_a8', level: 1, category: 'arithmetic', tag: '⚡ Порядок действий',
+        displayHtml: eqHtml(`28 − (18 + 9) : 3 = ${qBox()}`), answer: '19', options: ['19', '21', '9', '17'],
+        hint: '1) Сложи в скобках. 2) Раздели на 3. 3) Вычти из 28.',
+        explain: '1) 18 + 9 = 27<br>2) 27 : 3 = 9<br>3) 28 − 9 = <b>19</b>' },
+
+      // Уравнения и сравнения (Уровень 1)
+      { id: 'b_e1', level: 1, category: 'equations', tag: '🔍 Уравнение',
+        displayHtml: eqHtml(`x − 8 = 90`), answer: '98', options: ['98', '82', '88', '96'],
+        hint: 'Чтобы найти неизвестное уменьшаемое, нужно к разности прибавить вычитаемое.',
+        explain: 'x = 90 + 8<br>x = <b>98</b><br>Проверка: 98 − 8 = 90.' },
+      { id: 'b_e2', level: 1, category: 'equations', tag: '🔍 Уравнение',
+        displayHtml: eqHtml(`15 + x = 35`), answer: '20', options: ['20', '50', '25', '15'],
+        hint: 'Чтобы найти неизвестное слагаемое, нужно из суммы вычесть известное слагаемое.',
+        explain: 'x = 35 − 15<br>x = <b>20</b><br>Проверка: 15 + 20 = 35.' },
+      { id: 'b_e3', level: 1, category: 'equations', tag: '🔍 Уравнение',
+        displayHtml: eqHtml(`x · 5 = 30`), answer: '6', options: ['6', '25', '5', '7'],
+        hint: 'Чтобы найти неизвестный множитель, нужно произведение разделить на известный множитель.',
+        explain: 'x = 30 : 5<br>x = <b>6</b><br>Проверка: 6 · 5 = 30.' },
+      { id: 'b_e4', level: 1, category: 'equations', tag: '🔍 Уравнение',
+        displayHtml: eqHtml(`54 : x = 6`), answer: '9', options: ['9', '8', '48', '7'],
+        hint: 'Чтобы найти неизвестный делитель, нужно делимое разделить на частное.',
+        explain: 'x = 54 : 6<br>x = <b>9</b><br>Проверка: 54 : 9 = 6.' },
+      { id: 'b_e5', level: 1, category: 'equations', tag: '🔍 Уравнение',
+        displayHtml: eqHtml(`x : 5 = 7`), answer: '35', options: ['35', '12', '30', '42'],
+        hint: 'Чтобы найти неизвестное делимое, нужно частное умножить на делитель.',
+        explain: 'x = 7 · 5<br>x = <b>35</b><br>Проверка: 35 : 5 = 7.' },
+      { id: 'b_e6', level: 1, category: 'equations', kind: 'cmp', tag: '🐊 Сравни выражения',
+        displayHtml: eqHtml(`54 : 6 ${qBox()} 45 : 9`), answer: '>', options: ['>', '<', '='],
+        hint: 'Вычисли сначала левую часть (54 : 6), потом правую (45 : 9) и сравни результаты.',
+        explain: '54 : 6 = 9, а 45 : 9 = 5.<br>Так как 9 &gt; 5, ставим знак <b>&gt;</b>.' },
+      { id: 'b_e7', level: 1, category: 'equations', kind: 'cmp', tag: '🐊 Сравни величины',
+        displayHtml: eqHtml(`100 см ${qBox()} 10 дм`), answer: '=', options: ['>', '<', '='],
+        hint: 'Вспомни: в 1 дм содержится 10 см.',
+        explain: '10 дм = 10 · 10 см = 100 см.<br>100 см = 100 см, значит ставим <b>=</b>.' },
+      { id: 'b_e8', level: 1, category: 'equations', kind: 'cmp', tag: '🐊 Сравни величины',
+        displayHtml: eqHtml(`17 дм ${qBox()} 7 м`), answer: '<', options: ['>', '<', '='],
+        hint: 'Переведи метры в дециметры: в 1 м — 10 дм.',
+        explain: '7 м = 70 дм.<br>17 дм &lt; 70 дм, значит ставим <b>&lt;</b>.' },
+
+      // Задачи (Уровень 1)
+      { id: 'b_w1', level: 1, category: 'word', tag: '📖 Задача', visual: '<div class="text-4xl">🧃</div>',
+        displayHtml: wordHtml('В одном пакете <b>2 л</b> сока. Сколько литров сока в <b>6</b> таких пакетах?'),
+        answer: '12', options: ['12', '8', '14', '10'],
+        hint: 'По 2 литра взяли 6 раз — используй умножение.',
+        explain: '2 · 6 = <b>12 (л)</b> сока в 6 пакетах.' },
+      { id: 'b_w2', level: 1, category: 'word', tag: '📖 Задача в 2 действия', visual: '<div class="text-4xl">🎄</div>',
+        displayHtml: wordHtml('Для украшения ёлки приготовили <b>4 коробки</b> по <b>6 игрушек</b> в каждой. На ёлку повесили <b>20 игрушек</b>. Сколько игрушек осталось в коробках?'),
+        answer: '4', options: ['4', '10', '6', '14'],
+        hint: '1) Узнай, сколько всего было игрушек (4 · 6). 2) Вычти те, что повесили.',
+        explain: '1) 6 · 4 = 24 (игр.) — было всего.<br>2) 24 − 20 = <b>4 (игр.)</b> — осталось.' },
+      { id: 'b_w3', level: 1, category: 'word', tag: '📖 Задача в 2 действия', visual: '<div class="text-4xl">🍎🍐</div>',
+        displayHtml: wordHtml('В школьную столовую привезли <b>24 кг</b> яблок, а груш — в <b>3 раза меньше</b>. Сколько всего килограммов яблок и груш привезли?'),
+        answer: '32', options: ['32', '8', '45', '30'],
+        hint: '«В 3 раза меньше» — это деление на 3. Потом сложи яблоки и груши.',
+        explain: '1) 24 : 3 = 8 (кг) — груш.<br>2) 24 + 8 = <b>32 (кг)</b> — всего.' },
+      { id: 'b_w4', level: 1, category: 'word', tag: '📖 Задача на остаток', visual: '<div class="text-4xl">🚚</div>',
+        displayHtml: wordHtml('На автобазе было <b>40</b> автомашин. В понедельник в рейс уехали <b>12</b> машин, а во вторник — <b>8</b>. Сколько автомашин осталось на автобазе?'),
+        answer: '20', options: ['20', '28', '32', '18'],
+        hint: 'Узнай, сколько всего машин уехало за два дня, и вычти из 40.',
+        explain: '1) 12 + 8 = 20 (маш.) — уехали.<br>2) 40 − 20 = <b>20 (маш.)</b> — осталось.' },
+      { id: 'b_w5', level: 1, category: 'word', tag: '📖 Покупки', visual: '<div class="text-4xl">🍦</div>',
+        displayHtml: wordHtml('Мама купила <b>2 порции</b> мороженого по <b>10 р.</b> каждая. Сколько сдачи она получит со <b>100 р.</b>?'),
+        answer: '80', options: ['80', '90', '20', '70'],
+        hint: 'Сначала найди стоимость двух порций, затем вычти её из 100 р.',
+        explain: '1) 10 · 2 = 20 (р.) — стоимость мороженого.<br>2) 100 − 20 = <b>80 (р.)</b> — сдача.' },
+      { id: 'b_w6', level: 1, category: 'word', tag: '📖 Кратное сравнение', visual: '<div class="text-4xl">📰</div>',
+        displayHtml: wordHtml('В журнале напечатано <b>8</b> загадок и <b>2</b> кроссворда. Во сколько раз больше загадок, чем кроссвордов?'),
+        answer: '4', options: ['4', '6', '16', '3'],
+        hint: 'Чтобы узнать, во сколько раз одно число больше другого, нужно большее разделить на меньшее.',
+        explain: '8 : 2 = <b>4</b> — в 4 раза больше загадок.' },
+
+      // Геометрия и доли (Уровень 1)
+      { id: 'b_g1', level: 1, category: 'geometry', tag: '📐 Периметр', visual: rectSvg(4, 3),
+        displayHtml: wordHtml('Найди <b>периметр</b> прямоугольника со сторонами <b>3 см</b> и <b>4 см</b> (в см).'),
+        answer: '14', options: ['14', '12', '7', '16'],
+        hint: 'Периметр — это сумма длин всех четырёх сторон: (a + b) · 2.',
+        explain: 'P = (3 + 4) · 2 = 7 · 2 = <b>14 см</b>.' },
+      { id: 'b_g2', level: 1, category: 'geometry', tag: '📐 Площадь', visual: rectSvg(4, 3),
+        displayHtml: wordHtml('Найди <b>площадь</b> прямоугольника со сторонами <b>3 см</b> и <b>4 см</b> (в см²).'),
+        answer: '12', options: ['12', '14', '7', '16'],
+        hint: 'Чтобы найти площадь прямоугольника, умножь длину на ширину: S = a · b.',
+        explain: 'S = 3 · 4 = <b>12 см²</b>.' },
+      { id: 'b_g3', level: 1, category: 'geometry', tag: '⭕ Диаметр и радиус', visual: circleSvg('r = 8 см'),
+        displayHtml: wordHtml('Чему равен <b>диаметр</b> окружности, если её радиус равен <b>8 см</b> (в см)?'),
+        answer: '16', options: ['16', '4', '10', '24'],
+        hint: 'Диаметр всегда в 2 раза больше радиуса: d = r · 2.',
+        explain: 'd = 8 · 2 = <b>16 см</b>.' },
+      { id: 'b_g4', level: 1, category: 'geometry', tag: '📏 Перевод величин', visual: '<div class="text-4xl">📏</div>',
+        displayHtml: wordHtml('Переведи в дециметры: <b>3 м 60 см = ? дм</b>'),
+        answer: '36', options: ['36', '63', '306', '30'],
+        hint: 'В 1 м — 10 дм, а в 10 см — 1 дм.',
+        explain: '3 м = 30 дм, 60 см = 6 дм.<br>30 + 6 = <b>36 дм</b>.' },
+      { id: 'b_g5', level: 1, category: 'geometry', tag: '🍕 Доли', visual: '<div class="text-4xl">🍕</div>',
+        displayHtml: wordHtml('Найди <b>1/4 часть</b> от числа <b>24</b>.'),
+        answer: '6', options: ['6', '8', '4', '20'],
+        hint: 'Чтобы найти 1/4 часть числа, раздели его на 4.',
+        explain: '24 : 4 = <b>6</b>.' },
+      { id: 'b_g6', level: 1, category: 'geometry', tag: '🍕 Число по доле', visual: '<div class="text-4xl">🧩</div>',
+        displayHtml: wordHtml('Задумали число. <b>1/3 часть</b> этого числа равна <b>8</b>. Какое число задумали?'),
+        answer: '24', options: ['24', '11', '16', '27'],
+        hint: 'Если одна из трёх равных частей равна 8, то всё число в 3 раза больше.',
+        explain: '8 · 3 = <b>24</b>.' },
+      { id: 'b_g7', level: 1, category: 'geometry', tag: '⏱️ Единицы времени', visual: '<div class="text-4xl">⏰</div>',
+        displayHtml: wordHtml('Сколько минут составляет <b>1/3 часть часа</b>?'),
+        answer: '20', options: ['20', '15', '30', '12'],
+        hint: 'В одном часе 60 минут. Раздели 60 на 3.',
+        explain: '60 : 3 = <b>20 минут</b>.' },
+      { id: 'b_g8', level: 1, category: 'geometry', tag: '📅 Единицы времени', visual: '<div class="text-4xl">📅</div>',
+        displayHtml: wordHtml('Вырази в сутках: <b>4 недели = ? суток</b>'),
+        answer: '28', options: ['28', '24', '30', '21'],
+        hint: 'В одной неделе 7 суток.',
+        explain: '7 · 4 = <b>28 суток</b>.' },
+
+      // -------------------- УРОВЕНЬ 2: ПОВЫШЕННЫЙ --------------------
+      // Счёт
+      { id: 'm_a1', level: 2, category: 'arithmetic', tag: '⚡ 3–4 действия',
+        displayHtml: eqHtml(`8 · (20 − 14) + 12 : 4 = ${qBox()}`), answer: '51', options: ['51', '48', '54', '45'],
+        hint: '1) Скобки (20−14). 2) Умножение на 8. 3) Деление 12:4. 4) Сложение.',
+        explain: '1) 20 − 14 = 6<br>2) 8 · 6 = 48<br>3) 12 : 4 = 3<br>4) 48 + 3 = <b>51</b>' },
+      { id: 'm_a2', level: 2, category: 'arithmetic', tag: '⚡ 3–4 действия',
+        displayHtml: eqHtml(`(36 + 12) : 6 + 9 · 5 = ${qBox()}`), answer: '53', options: ['53', '48', '55', '43'],
+        hint: 'Сначала скобки (36+12), потом деление на 6 и умножение 9·5, в конце — сложение.',
+        explain: '1) 36 + 12 = 48<br>2) 48 : 6 = 8<br>3) 9 · 5 = 45<br>4) 8 + 45 = <b>53</b>' },
+      { id: 'm_a3', level: 2, category: 'arithmetic', tag: '⚡ 3–4 действия',
+        displayHtml: eqHtml(`7 · 6 + 32 : 4 − 19 = ${qBox()}`), answer: '31', options: ['31', '33', '29', '41'],
+        hint: 'Сначала выполни умножение (7·6) и деление (32:4), затем сложение и вычитание.',
+        explain: '1) 7 · 6 = 42<br>2) 32 : 4 = 8<br>3) 42 + 8 = 50<br>4) 50 − 19 = <b>31</b>' },
+      { id: 'm_a4', level: 2, category: 'arithmetic', tag: '⚡ 3–4 действия',
+        displayHtml: eqHtml(`56 : (10 − 2) · 6 = ${qBox()}`), answer: '42', options: ['42', '48', '36', '7'],
+        hint: 'Сначала вычти в скобках, потом раздели 56 на результат и умножь на 6.',
+        explain: '1) 10 − 2 = 8<br>2) 56 : 8 = 7<br>3) 7 · 6 = <b>42</b>' },
+      { id: 'm_a5', level: 2, category: 'arithmetic', tag: '0️⃣ Хитрое выражение',
+        displayHtml: eqHtml(`(60 − 28 + 47) · 0 + 72 : 9 · 1 = ${qBox()}`), answer: '8', options: ['8', '0', '9', '87'],
+        hint: 'Всю первую скобку умножают на 0 — значит она равна 0! Остаётся только 72 : 9 · 1.',
+        explain: '1) (60 − 28 + 47) · 0 = 0<br>2) 72 : 9 · 1 = 8<br>3) 0 + 8 = <b>8</b>' },
+      { id: 'm_a6', level: 2, category: 'arithmetic', tag: '⚡ Словесное выражение',
+        displayHtml: wordHtml('Сумму чисел <b>19</b> и <b>9</b> раздели на <b>7</b>, а результат увеличь в <b>9 раз</b>.'),
+        answer: '36', options: ['36', '27', '45', '13'],
+        hint: 'Запиши выражение: (19 + 9) : 7 · 9.',
+        explain: '1) 19 + 9 = 28<br>2) 28 : 7 = 4<br>3) 4 · 9 = <b>36</b>' },
+
+      // Уравнения и неравенства (Уровень 2)
+      { id: 'm_e1', level: 2, category: 'equations', tag: '🔍 Равенство с окошком',
+        displayHtml: eqHtml(`14 : 2 = ${qBox()} : 3`), answer: '21', options: ['21', '7', '18', '24'],
+        hint: 'Сначала вычисли левую часть (14 : 2 = 7). Какое число при делении на 3 даёт 7?',
+        explain: '14 : 2 = 7.<br>Значит □ : 3 = 7 → □ = 7 · 3 = <b>21</b>.' },
+      { id: 'm_e2', level: 2, category: 'equations', tag: '🔍 Неравенство',
+        displayHtml: wordHtml('Выбери <b>наименьшее целое число c</b>, при котором неравенство <b>c : 7 &gt; 4</b> станет верным.'),
+        answer: '29', options: ['29', '28', '35', '27'],
+        hint: 'При c = 28 получается 28 : 7 = 4 (равно 4, а нам нужно строго больше 4).',
+        explain: '28 : 7 = 4 — не подходит, так как 4 не больше 4.<br>Следующее целое число — <b>29</b> (29 : 7 > 4).' },
+      { id: 'm_e3', level: 2, category: 'equations', tag: '🔍 Равенство с 0',
+        displayHtml: eqHtml(`${qBox()} : 20 = 20 · 0`), answer: '0', options: ['0', '20', '1', '400'],
+        hint: 'Вычисли правую часть: 20 · 0 = 0. Какое число при делении на 20 даёт 0?',
+        explain: '20 · 0 = 0.<br>Значит □ : 20 = 0 → □ = <b>0</b>.' },
+      { id: 'm_e4', level: 2, category: 'equations', tag: '🔍 Пропущенный знак',
+        displayHtml: wordHtml('Какой знак действия нужно поставить вместо <b>○</b>, чтобы равенство было верным?<br><div class="text-center text-2xl font-black mt-2 text-indigo-900">30 − (18 + 2) = 30 − 18 ○ 2</div>'),
+        answer: '−', options: ['−', '+', '·', ':'],
+        hint: 'Вычисли левую часть: 30 − 20 = 10. В правой части 30 − 18 = 12. Что сделать с 12 и 2, чтобы получить 10?',
+        explain: 'Слева: 30 − 20 = 10.<br>Справа: 30 − 18 = 12, а 12 − 2 = 10.<br>Нужен знак <b>−</b>.' },
+      { id: 'm_e5', level: 2, category: 'equations', tag: '🍕 Доля разности',
+        displayHtml: wordHtml('Найди <b>1/8 часть</b> разности чисел <b>25</b> и <b>9</b>.'),
+        answer: '2', options: ['2', '4', '8', '16'],
+        hint: 'Сначала найди разность (25 − 9), а потом раздели её на 8.',
+        explain: '1) 25 − 9 = 16<br>2) 16 : 8 = <b>2</b>' },
+
+      // Задачи (Уровень 2)
+      { id: 'm_w1', level: 2, category: 'word', tag: '📖 Приведение к единице', visual: '<div class="text-4xl">🥒</div>',
+        displayHtml: wordHtml('В <b>8 одинаковых банках</b> засолили <b>16 кг</b> огурцов. Сколько таких банок потребуется для засолки <b>40 кг</b> огурцов?'),
+        answer: '20', options: ['20', '16', '24', '10'],
+        hint: '1) Узнай, сколько килограммов в 1 банке (16 : 8). 2) Раздели 40 кг на массу одной банки.',
+        explain: '1) 16 : 8 = 2 (кг) — в 1 банке.<br>2) 40 : 2 = <b>20 (банок)</b>.' },
+      { id: 'm_w2', level: 2, category: 'word', tag: '📖 Цена — количество — стоимость', visual: '<div class="text-4xl">📓</div>',
+        displayHtml: wordHtml('За <b>9 одинаковых тетрадей</b> заплатили <b>54 р.</b> Сколько таких тетрадей можно купить на <b>42 р.</b>?'),
+        answer: '7', options: ['7', '6', '8', '9'],
+        hint: '1) Найди цену одной тетради (54 : 9). 2) Раздели 42 р. на цену одной тетради.',
+        explain: '1) 54 : 9 = 6 (р.) — цена 1 тетради.<br>2) 42 : 6 = <b>7 (тетрадей)</b>.' },
+      { id: 'm_w3', level: 2, category: 'word', tag: '📖 Составная задача', visual: '<div class="text-4xl">🥛</div>',
+        displayHtml: wordHtml('В <b>4 бидона</b> разлили <b>28 л</b> молока. В трёх бидонах было по <b>6 л</b>. Сколько литров молока в четвёртом бидоне?'),
+        answer: '10', options: ['10', '12', '8', '18'],
+        hint: '1) Сколько молока в трёх бидонах (6 · 3)? 2) Вычти это из 28 л.',
+        explain: '1) 6 · 3 = 18 (л) — в трёх бидонах.<br>2) 28 − 18 = <b>10 (л)</b> — в четвёртом.' },
+      { id: 'm_w4', level: 2, category: 'word', tag: '📖 Составная задача', visual: '<div class="text-4xl">🍯</div>',
+        displayHtml: wordHtml('С одного улья собрали <b>13 кг</b> мёда, а с другого — на <b>5 кг меньше</b>. Весь мёд разложили в <b>7 банок</b> поровну. Сколько кг мёда в одной банке?'),
+        answer: '3', options: ['3', '4', '2', '6'],
+        hint: '1) Найди, сколько собрали со второго улья. 2) Сложи оба улья. 3) Раздели на 7.',
+        explain: '1) 13 − 5 = 8 (кг) — со 2-го улья.<br>2) 13 + 8 = 21 (кг) — всего.<br>3) 21 : 7 = <b>3 (кг)</b> в банке.' },
+      { id: 'm_w5', level: 2, category: 'word', tag: '📖 Составная задача', visual: '<div class="text-4xl">🏢</div>',
+        displayHtml: wordHtml('В новом пятиэтажном доме <b>80 квартир</b>. На каждом этаже заселили по <b>8 квартир</b>. Сколько квартир осталось заселить?'),
+        answer: '40', options: ['40', '48', '32', '35'],
+        hint: '1) Сколько квартир заселили на 5 этажах (8 · 5)? 2) Вычти из 80.',
+        explain: '1) 8 · 5 = 40 (кв.) — заселили.<br>2) 80 − 40 = <b>40 (кв.)</b> — осталось.' },
+      { id: 'm_w6', level: 2, category: 'word', tag: '📖 Внимательность', visual: '<div class="text-4xl">✏️</div>',
+        displayHtml: wordHtml('В первый день мальчик правильно решил <b>7</b> примеров, а во второй — <b>10</b>. Сколько <b>всего</b> примеров он решил, если допустил ошибки в <b>2</b> примерах?'),
+        answer: '19', options: ['19', '17', '15', '18'],
+        hint: 'В общее количество решённых примеров входят и правильные, и те, где были ошибки!',
+        explain: '1) 7 + 10 = 17 — правильно.<br>2) 17 + 2 = <b>19</b> — всего примеров.' },
+      { id: 'm_w7', level: 2, category: 'word', tag: '📖 Сравнение', visual: '<div class="text-4xl">📦</div>',
+        displayHtml: wordHtml('В магазин привезли <b>3 ящика</b> яблок по <b>9 кг</b> и <b>4 ящика</b> груш по <b>8 кг</b>. На сколько килограммов больше привезли груш, чем яблок?'),
+        answer: '5', options: ['5', '6', '4', '7'],
+        hint: 'Найди массу яблок (9 · 3) и массу груш (8 · 4), затем вычти из большего меньшее.',
+        explain: '1) 9 · 3 = 27 (кг) — яблок.<br>2) 8 · 4 = 32 (кг) — груш.<br>3) 32 − 27 = <b>5 (кг)</b>.' },
+
+      // Геометрия и доли (Уровень 2)
+      { id: 'm_g1', level: 2, category: 'geometry', tag: '📐 Неизвестная сторона', visual: rectSvg('?', 3, 'дм'),
+        displayHtml: wordHtml('Площадь прямоугольника <b>24 дм²</b>, а одна из его сторон <b>3 дм</b>. Чему равна другая сторона (в дм)?'),
+        answer: '8', options: ['8', '6', '9', '21'],
+        hint: 'Чтобы найти неизвестную сторону, раздели площадь на известную сторону.',
+        explain: 'b = 24 : 3 = <b>8 дм</b>.' },
+      { id: 'm_g2', level: 2, category: 'geometry', tag: '📐 Периметр и площадь', visual: rectSvg('?', 3, 'см'),
+        displayHtml: wordHtml('Периметр прямоугольника <b>16 см</b>, длина одной стороны <b>3 см</b>. Найди <b>площадь</b> этого прямоугольника (в см²).'),
+        answer: '15', options: ['15', '18', '12', '24'],
+        hint: '1) Полупериметр равен 16 : 2 = 8 см. 2) Другая сторона: 8 − 3. 3) Умножь стороны.',
+        explain: '1) 16 : 2 = 8 (см) — сумма двух сторон.<br>2) 8 − 3 = 5 (см) — вторая сторона.<br>3) S = 3 · 5 = <b>15 см²</b>.' },
+      { id: 'm_g3', level: 2, category: 'geometry', kind: 'cmp', tag: '🍕 Сравни доли',
+        displayHtml: eqHtml(`1/3 ${qBox()} 1/8`), answer: '>', options: ['>', '<', '='],
+        hint: 'Чем на меньше частей разделили целое, тем крупнее каждая доля!',
+        explain: 'Если торт разрезать на 3 куска, каждый кусок больше, чем если разрезать на 8. Значит <b>1/3 &gt; 1/8</b>.' },
+      { id: 'm_g4', level: 2, category: 'geometry', tag: '🍕 Задача с долями', visual: '<div class="text-4xl">🎭</div>',
+        displayHtml: wordHtml('В ряду зала <b>24 кресла</b>. <b>1/4 часть</b> кресел уже занята. Сколько <b>свободных</b> кресел в этом ряду?'),
+        answer: '18', options: ['18', '6', '20', '16'],
+        hint: '1) Найди, сколько кресел занято (24 : 4). 2) Вычти занятые из 24.',
+        explain: '1) 24 : 4 = 6 (кр.) — занято.<br>2) 24 − 6 = <b>18 (кр.)</b> — свободно.' },
+      { id: 'm_g5', level: 2, category: 'geometry', tag: '🎨 Задача с долями', visual: '<div class="text-4xl">🎨</div>',
+        displayHtml: wordHtml('За альбом и кисточку заплатили <b>54 р.</b> <b>1/6 часть</b> этой суммы стоила кисточка. Сколько стоил альбом (в рублях)?'),
+        answer: '45', options: ['45', '9', '48', '42'],
+        hint: '1) Узнай цену кисточки (54 : 6). 2) Вычти её из общей стоимости 54 р.',
+        explain: '1) 54 : 6 = 9 (р.) — кисточка.<br>2) 54 − 9 = <b>45 (р.)</b> — альбом.' },
+      { id: 'm_g6', level: 2, category: 'geometry', tag: '⏱️ Часы и время', visual: '<div class="text-4xl">🕒</div>',
+        displayHtml: wordHtml('На вопрос «Который час?» ответили: <b>«Без четверти три»</b>. Мультфильмы начинаются в <b>15:00</b>. За сколько минут до начала он узнал время?'),
+        answer: '15', options: ['15', '30', '45', '20'],
+        hint: 'Четверть часа — это 1/4 от 60 минут.',
+        explain: '«Без четверти три» — это 14 ч 45 мин.<br>До 15:00 осталось <b>15 минут</b>.' },
+      { id: 'm_g7', level: 2, category: 'geometry', tag: '📏 Площадь и величины', visual: '<div class="text-4xl">📐</div>',
+        displayHtml: wordHtml('Вычисли и вырази ответ в <b>дм²</b>:<br><div class="text-center text-2xl font-black mt-2 text-indigo-900">4 дм² · 11 + 100 см²</div>'),
+        answer: '45', options: ['45', '144', '44', '54'],
+        hint: 'Вспомни: 100 см² = 1 дм².',
+        explain: '1) 4 дм² · 11 = 44 дм²<br>2) 100 см² = 1 дм²<br>3) 44 + 1 = <b>45 дм²</b>.' },
+
+      // -------------------- УРОВЕНЬ 3: ОЛИМПИАДНЫЙ --------------------
+      // Счёт / Закономерности
+      { id: 'o_a1', level: 3, category: 'arithmetic', tag: '🏆 Обратный ход',
+        displayHtml: wordHtml('Задумали число, увеличили его в <b>3 раза</b>, результат уменьшили на <b>7</b> и получили <b>20</b>. Какое число задумали?'),
+        answer: '9', options: ['9', '7', '11', '8'],
+        hint: 'Иди с конца, заменяя действия на противоположные: (20 + 7) : 3.',
+        explain: '1) 20 + 7 = 27<br>2) 27 : 3 = <b>9</b><br>Проверка: 9 · 3 − 7 = 20.' },
+      { id: 'o_a2', level: 3, category: 'arithmetic', tag: '🏆 Цепочка с конца',
+        displayHtml: wordHtml('Найди число <b>x</b> в цепочке:<br><div class="text-center text-lg sm:text-xl font-black mt-2 text-indigo-900">x → (+75) → (:5) → (·3) → (:4) = 12</div>'),
+        answer: '5', options: ['5', '10', '15', '25'],
+        hint: 'Решай с конца: умножь 12 на 4, раздели на 3, умножь на 5, вычти 75.',
+        explain: '1) 12 · 4 = 48<br>2) 48 : 3 = 16<br>3) 16 · 5 = 80<br>4) 80 − 75 = <b>5</b>.' },
+      { id: 'o_a3', level: 3, category: 'arithmetic', tag: '🏆 Закономерность',
+        displayHtml: wordHtml('Найди правило и определи, какое число должно стоять под <b>8</b>:<br><div class="mt-2 font-mono text-sm sm:text-base bg-white border border-blue-200 rounded-xl p-2 text-center">Верхний: 2, 4, 5, 6, <b>8</b><br>Нижний: 8, 18, 23, 28, <b>?</b></div>'),
+        answer: '38', options: ['38', '33', '40', '36'],
+        hint: 'Посмотри: 2·5−2 = 8, 4·5−2 = 18, 5·5−2 = 23…',
+        explain: 'Правило: верхнее число умножаем на 5 и вычитаем 2.<br>Для 8: 8 · 5 − 2 = 40 − 2 = <b>38</b>.' },
+      { id: 'o_a4', level: 3, category: 'arithmetic', tag: '🏆 Хитрое равенство',
+        displayHtml: eqHtml(`7 · ${qBox()} · 2 : 4 = 7`), answer: '2', options: ['2', '4', '1', '7'],
+        hint: 'Чтобы семёрка не изменилась, выражение (□ · 2 : 4) должно быть равно 1.',
+        explain: '7 · 2 = 14, 14 · 2 = 28, 28 : 4 = 7.<br>Пропущенное число — <b>2</b>.' },
+
+      // Уравнения и числовые загадки (Уровень 3)
+      { id: 'o_e1', level: 3, category: 'equations', tag: '🎭 Число под маской',
+        displayHtml: wordHtml('«Я больше <b>20</b>, но меньше <b>50</b>. Делюсь на <b>6</b>, но не делюсь ни на 4, ни на 5. Кроме 6, у меня есть нечётный делитель больше 6. Кто я?»'),
+        answer: '42', options: ['42', '36', '30', '24'],
+        hint: 'Выпиши кратные 6 между 20 и 50: 24, 30, 36, 42, 48. Убери те, что делятся на 4 или 5.',
+        explain: '24, 36, 48 делятся на 4; 30 делится на 5.<br>Остаётся <b>42</b> (у него есть нечётный делитель 7).' },
+      { id: 'o_e2', level: 3, category: 'equations', tag: '🎭 Числовая загадка',
+        displayHtml: wordHtml('«Я двузначное число. Равно произведению двух одинаковых чётных множителей, меньших <b>7</b> и делящихся на <b>3</b>. Кто я?»'),
+        answer: '36', options: ['36', '18', '16', '24'],
+        hint: 'Какое единственное чётное число меньше 7 делится на 3?',
+        explain: 'Это число 6.<br>Произведение двух одинаковых множителей: 6 · 6 = <b>36</b>.' },
+      { id: 'o_e3', level: 3, category: 'equations', tag: '🏆 Логика чисел',
+        displayHtml: wordHtml('На столе лежат тетради. Их <b>меньше 14</b>. Их можно разложить в стопки по <b>3</b> тетради, а можно — по <b>4</b> тетради. Сколько тетрадей на столе?'),
+        answer: '12', options: ['12', '8', '9', '6'],
+        hint: 'Найди число меньше 14, которое делится одновременно и на 3, и на 4.',
+        explain: 'На 3 и на 4 одновременно делится число 3 · 4 = <b>12</b>.' },
+      { id: 'o_e4', level: 3, category: 'equations', tag: '🏆 Сравнение сумм',
+        displayHtml: wordHtml('Два пакета молока и пачка творога стоят <b>94 р.</b> Две пачки творога и пакет молока стоят <b>80 р.</b> На сколько рублей пакет молока дороже пачки творога?'),
+        answer: '14', options: ['14', '7', '12', '16'],
+        hint: 'Сравни два набора: чем первый набор отличается от второго?',
+        explain: 'В первом наборе вместо одной пачки творога взяли пакет молока, и цена выросла на 94 − 80 = <b>14 р.</b>' },
+
+      // Логические и олимпиадные задачи (Уровень 3)
+      { id: 'o_w1', level: 3, category: 'word', tag: '🏆 Задача на части', visual: '<div class="text-4xl">🐦</div>',
+        displayHtml: wordHtml('В большой клетке птиц в <b>2 раза больше</b>, чем в маленькой. В маленькой клетке на <b>5 птиц меньше</b>, чем в большой. Сколько птиц в <b>большой</b> клетке?'),
+        answer: '10', options: ['10', '5', '15', '12'],
+        hint: 'Если в большой клетке 2 части, а в маленькой 1 часть, то разница — это 1 часть, и она равна 5.',
+        explain: 'В маленькой клетке 5 птиц, а в большой в 2 раза больше: 5 · 2 = <b>10 птиц</b>.' },
+      { id: 'o_w2', level: 3, category: 'word', tag: '🏆 Задача на части', visual: '<div class="text-4xl">🎀</div>',
+        displayHtml: wordHtml('Красная лента в <b>2 раза</b> длиннее синей, а жёлтая — в <b>3 раза</b> длиннее красной. Во сколько раз жёлтая лента длиннее синей?'),
+        answer: '6', options: ['6', '5', '8', '4'],
+        hint: 'Если синяя лента — 1 часть, то красная — 2 части. Сколько частей в жёлтой?',
+        explain: 'Синяя = 1 часть, красная = 2 части, жёлтая = 2 · 3 = <b>6 частей</b> (в 6 раз длиннее).' },
+      { id: 'o_w3', level: 3, category: 'word', tag: '🏆 Шашечный турнир', visual: '<div class="text-4xl">♟️</div>',
+        displayHtml: wordHtml('Денис выиграл на <b>6</b> партий больше, чем проиграл, и свёл вничью на <b>16</b> партий больше, чем проиграл. Сколько партий он <b>выиграл</b>, если вничью сыграл <b>28</b>?'),
+        answer: '18', options: ['18', '12', '22', '16'],
+        hint: '1) Сначала найди, сколько партий Денис проиграл (28 − 16). 2) Прибавь 6.',
+        explain: '1) 28 − 16 = 12 (п.) — проиграл.<br>2) 12 + 6 = <b>18 (п.)</b> — выиграл.' },
+      { id: 'o_w4', level: 3, category: 'word', tag: '🏆 Олимпийские медали', visual: '<div class="text-4xl">🏅</div>',
+        displayHtml: wordHtml('Сборная завоевала <b>24 медали</b>. Золотых было <b>8</b>, бронзовых — в <b>2 раза меньше</b>, чем золотых. Сколько <b>серебряных</b> медалей завоевали спортсмены?'),
+        answer: '12', options: ['12', '10', '8', '14'],
+        hint: '1) Найди число бронзовых (8 : 2). 2) Вычти золотые и бронзовые из 24.',
+        explain: '1) 8 : 2 = 4 (бронз.)<br>2) 8 + 4 = 12 (зол. и бронз.)<br>3) 24 − 12 = <b>12 (серебряных)</b>.' },
+      { id: 'o_w5', level: 3, category: 'word', tag: '🏆 Логика этажей', visual: '<div class="text-4xl">🏠</div>',
+        displayHtml: wordHtml('Таня живёт на <b>2 этажа выше</b>, чем Лена, но на <b>4 этажа ниже</b>, чем Катя. Лена живёт на <b>3-м</b> этаже. На каком этаже живёт <b>Катя</b>?'),
+        answer: '9', options: ['9', '5', '7', '8'],
+        hint: '1) Узнай этаж Тани (3 + 2). 2) Катя живёт на 4 этажа выше Тани.',
+        explain: '1) Таня: 3 + 2 = 5-й этаж.<br>2) Катя: 5 + 4 = <b>9-й этаж</b>.' },
+      { id: 'o_w6', level: 3, category: 'word', tag: '🏆 Задача про время', visual: '<div class="text-4xl">⏳</div>',
+        displayHtml: wordHtml('<b>15 минут</b> — это <b>1/4 часть</b> времени, данного Алисе на домашнюю работу. Сколько минут ей осталось работать, если она уже проработала <b>полчаса</b>?'),
+        answer: '30', options: ['30', '45', '15', '20'],
+        hint: '1) Найди всё время (15 · 4). 2) Вычти полчаса (30 минут).',
+        explain: '1) 15 · 4 = 60 (мин) — всего.<br>2) 60 − 30 = <b>30 (мин)</b> — осталось.' },
+
+      // Геометрические головоломки (Уровень 3)
+      { id: 'o_g1', level: 3, category: 'geometry', tag: '🏆 Наибольшая площадь', visual: '<div class="text-4xl">📐</div>',
+        displayHtml: wordHtml('Какова <b>наибольшая площадь</b> прямоугольника с периметром <b>12 см</b> (в см²)?'),
+        answer: '9', options: ['9', '8', '12', '6'],
+        hint: 'Полупериметр равен 6 см. Перебери пары сторон: 1 и 5, 2 и 4, 3 и 3. У какой площадь больше?',
+        explain: '1·5 = 5, 2·4 = 8, 3·3 = <b>9 см²</b> (квадрат всегда имеет наибольшую площадь!).' },
+      { id: 'o_g2', level: 3, category: 'geometry', tag: '🏆 Площадь квадратов', visual: '<div class="text-4xl">🟦</div>',
+        displayHtml: wordHtml('Во сколько раз площадь квадрата со стороной <b>6 см</b> больше площади квадрата со стороной <b>3 см</b>?'),
+        answer: '4', options: ['4', '2', '3', '6'],
+        hint: 'Найди площади обоих квадратов (6·6 и 3·3) и раздели большую на меньшую.',
+        explain: 'S₁ = 6 · 6 = 36 см², S₂ = 3 · 3 = 9 см².<br>36 : 9 = <b>4</b> (в 4 раза больше).' },
+      { id: 'o_g3', level: 3, category: 'geometry', tag: '🏆 Головоломка с фигурами', visual: '<div class="text-4xl">🔷</div>',
+        displayHtml: wordHtml('Периметр равностороннего треугольника <b>9 см</b>. Из двух таких треугольников сложили четырёхугольник (приложив сторонами). Найди его <b>периметр</b> (в см).'),
+        answer: '12', options: ['12', '18', '15', '9'],
+        hint: 'Сторона треугольника: 9 : 3 = 3 см. Сколько сторон треугольников окажется снаружи четырёхугольника?',
+        explain: 'Сторона = 3 см. При сложении 2 стороны спрятались внутри, а снаружи осталось 4 стороны.<br>P = 3 · 4 = <b>12 см</b>.' },
+      { id: 'o_g4', level: 3, category: 'geometry', tag: '🏆 Отрезали полосу', visual: '<div class="text-4xl">✂️</div>',
+        displayHtml: wordHtml('От квадрата с периметром <b>12 см</b> отрезали полосу шириной <b>1 см</b>. Найди периметр оставшегося прямоугольника (в см).'),
+        answer: '10', options: ['10', '11', '8', '9'],
+        hint: 'Сторона квадрата: 12 : 4 = 3 см. После отрезания стороны стали 3 см и 2 см.',
+        explain: 'Сторона квадрата = 3 см. Оставшийся прямоугольник имеет стороны 3 см и 2 см.<br>P = (3 + 2) · 2 = <b>10 см</b>.' },
+      { id: 'o_g5', level: 3, category: 'geometry', tag: '🏆 Разрезы ленты', visual: '<div class="text-4xl">✂️</div>',
+        displayHtml: wordHtml('Ленту разрезали на <b>3 части</b>, затем одну из частей разрезали ещё на <b>4 части</b>. На сколько <b>всего частей</b> разрезали ленту?'),
+        answer: '6', options: ['6', '7', '5', '8'],
+        hint: 'Было 3 части. Одну из них убрали, а вместо неё появилось 4 новые части.',
+        explain: '3 − 1 + 4 = <b>6 частей</b>.' }
+    ];
+
+    /* =========================================================================
+       9. ПРОЦЕДУРНЫЕ ГЕНЕРАТОРЫ (чтобы задачи не заканчивались)
+       ========================================================================= */
+    function genArithmetic(level) {
+      if (level === 1) {
+        const type = randInt(1, 4);
+        if (type === 1) {
+          // Таблица умножения 2–9
+          const a = randInt(2, 9), b = randInt(2, 9), ans = a * b;
+          return {
+            category: 'arithmetic', tag: '✖️ Таблица умножения',
+            displayHtml: eqHtml(`${a} · ${b} = ${qBox()}`),
+            answer: String(ans), options: makeNumOptions(ans, [a + b, ans + a, ans - a, ans + b], 1),
+            hint: `Вспомни таблицу умножения на ${a}: ${a} взять ${b} раз.`,
+            explain: `${a} · ${b} = <b>${ans}</b>.`
+          };
+        }
+        if (type === 2) {
+          // Табличное деление
+          const b = randInt(2, 9), ans = randInt(2, 9), a = b * ans;
+          return {
+            category: 'arithmetic', tag: '➗ Табличное деление',
+            displayHtml: eqHtml(`${a} : ${b} = ${qBox()}`),
+            answer: String(ans), options: makeNumOptions(ans, [ans + 1, ans - 1, b, ans + 2], 1),
+            hint: `На какое число нужно умножить ${b}, чтобы получить ${a}?`,
+            explain: `${b} · ${ans} = ${a}, значит ${a} : ${b} = <b>${ans}</b>.`
+          };
+        }
+        if (type === 3) {
+          // Сложение / вычитание до 100
+          const isAdd = Math.random() < 0.5;
+          if (isAdd) {
+            const a = randInt(18, 65), b = randInt(14, 99 - a), ans = a + b;
+            return {
+              category: 'arithmetic', tag: '➕ Сложение до 100',
+              displayHtml: eqHtml(`${a} + ${b} = ${qBox()}`),
+              answer: String(ans), options: makeNumOptions(ans, [ans - 10, ans + 10, ans - 1, ans + 1], 1),
+              hint: `Сложи сначала десятки, потом единицы.`,
+              explain: `${a} + ${b} = <b>${ans}</b>.`
+            };
+          } else {
+            const a = randInt(42, 98), b = randInt(15, a - 12), ans = a - b;
+            return {
+              category: 'arithmetic', tag: '➖ Вычитание до 100',
+              displayHtml: eqHtml(`${a} − ${b} = ${qBox()}`),
+              answer: String(ans), options: makeNumOptions(ans, [ans + 10, ans - 10, ans + 1, ans - 1], 1),
+              hint: `Сначала вычти десятки из ${a}, а затем единицы.`,
+              explain: `${a} − ${b} = <b>${ans}</b>.`
+            };
+          }
+        }
+        // Порядок действий (2 действия)
+        const b = randInt(2, 8), c = randInt(2, 9), prod = b * c;
+        const a = randInt(prod + 5, 95), ans = a - prod;
+        return {
+          category: 'arithmetic', tag: '⚡ Порядок действий',
+          displayHtml: eqHtml(`${a} − ${b} · ${c} = ${qBox()}`),
+          answer: String(ans), options: makeNumOptions(ans, [a - b, ans + 10, ans - 1, ans + 1], 0),
+          hint: `Сначала выполни умножение (${b} · ${c}), а потом вычти из ${a}.`,
+          explain: `1) ${b} · ${c} = ${prod}<br>2) ${a} − ${prod} = <b>${ans}</b>.`
+        };
+      }
+
+      if (level === 2) {
+        // 3 действия со скобками
+        const d = randInt(2, 9), q = randInt(3, 9), sum = d * q;
+        const a = randInt(1, sum - 1), b = sum - a;
+        const m1 = randInt(2, 7), m2 = randInt(3, 8), prod = m1 * m2;
+        const ans = q + prod;
+        return {
+          category: 'arithmetic', tag: '⚡ 3–4 действия',
+          displayHtml: eqHtml(`(${a} + ${b}) : ${d} + ${m1} · ${m2} = ${qBox()}`),
+          answer: String(ans), options: makeNumOptions(ans, [ans + 1, ans - 1, ans + 10, prod], 1),
+          hint: `1) Сложи в скобках. 2) Раздели на ${d}. 3) Умножь ${m1} · ${m2}. 4) Сложи результаты.`,
+          explain: `1) ${a} + ${b} = ${sum}<br>2) ${sum} : ${d} = ${q}<br>3) ${m1} · ${m2} = ${prod}<br>4) ${q} + ${prod} = <b>${ans}</b>.`
+        };
+      }
+
+      // Уровень 3: обратный ход
+      const x = randInt(5, 12), k = randInt(2, 5), sub = randInt(3, 9), res = x * k - sub;
+      return {
+        category: 'arithmetic', tag: '🏆 Обратный ход',
+        displayHtml: wordHtml(`Задумали число, увеличили его в <b>${k} раза</b>, результат уменьшили на <b>${sub}</b> и получили <b>${res}</b>. Какое число задумали?`),
+        answer: String(x), options: makeNumOptions(x, [x + 1, x - 1, x + 2, k], 1),
+        hint: `Иди с конца: к ${res} прибавь ${sub}, а затем раздели на ${k}.`,
+        explain: `1) ${res} + ${sub} = ${res + sub}<br>2) ${res + sub} : ${k} = <b>${x}</b>.`
+      };
+    }
+
+    function genEquations(level) {
+      if (level === 1) {
+        const t = randInt(1, 3);
+        if (t === 1) {
+          const b = randInt(2, 9), x = randInt(2, 9), prod = b * x;
+          return {
+            category: 'equations', tag: '🔍 Уравнение',
+            displayHtml: eqHtml(`x · ${b} = ${prod}`),
+            answer: String(x), options: makeNumOptions(x, [x + 1, x - 1, prod - b], 1),
+            hint: `Чтобы найти неизвестный множитель, раздели ${prod} на ${b}.`,
+            explain: `x = ${prod} : ${b} = <b>${x}</b>.`
+          };
+        }
+        if (t === 2) {
+          const x = randInt(2, 9), c = randInt(2, 9), a = x * c;
+          return {
+            category: 'equations', tag: '🔍 Уравнение',
+            displayHtml: eqHtml(`${a} : x = ${c}`),
+            answer: String(x), options: makeNumOptions(x, [x + 1, x - 1, a - c], 1),
+            hint: `Чтобы найти неизвестный делитель, раздели делимое ${a} на частное ${c}.`,
+            explain: `x = ${a} : ${c} = <b>${x}</b>.`
+          };
+        }
+        const b = randInt(12, 45), c = randInt(15, 50), x = b + c;
+        return {
+          category: 'equations', tag: '🔍 Уравнение',
+          displayHtml: eqHtml(`x − ${b} = ${c}`),
+          answer: String(x), options: makeNumOptions(x, [Math.abs(c - b), x + 10, x - 10], 1),
+          hint: `Чтобы найти уменьшаемое, сложи ${c} и ${b}.`,
+          explain: `x = ${c} + ${b} = <b>${x}</b>.`
+        };
+      }
+
+      // Уровень 2–3: равенство вида a : b = ? : c
+      const q = randInt(3, 9), b = randInt(2, 8), a = q * b;
+      let c = randInt(2, 9);
+      if (c === b) c = (c % 8) + 2;
+      const ans = q * c;
+      return {
+        category: 'equations', tag: '🔍 Равенство с окошком',
+        displayHtml: eqHtml(`${a} : ${b} = ${qBox()} : ${c}`),
+        answer: String(ans), options: makeNumOptions(ans, [q, ans + c, ans - c], 1),
+        hint: `Сначала вычисли ${a} : ${b}. Затем умножь результат на ${c}.`,
+        explain: `1) ${a} : ${b} = ${q}<br>2) ${q} · ${c} = <b>${ans}</b>.`
+      };
+    }
+
+    function genWord(level) {
+      if (level === 1) {
+        const boxes = randInt(3, 7), perBox = randInt(4, 9), total = boxes * perBox;
+        const used = randInt(8, total - 4), ans = total - used;
+        return {
+          category: 'word', tag: '📖 Задача в 2 действия', visual: '<div class="text-4xl">🚀</div>',
+          displayHtml: wordHtml(`Вараздат купил <b>${boxes}</b> наборов наклеек по <b>${perBox}</b> штук в каждом. Из них <b>${used}</b> наклеек он уже наклеил в альбом. Сколько наклеек осталось?`),
+          answer: String(ans), options: makeNumOptions(ans, [total, ans + 2, ans - 2, ans + 10], 1),
+          hint: `1) Узнай, сколько всего было наклеек (${boxes} · ${perBox}). 2) Вычти ${used}.`,
+          explain: `1) ${boxes} · ${perBox} = ${total} (шт.) — было.<br>2) ${total} − ${used} = <b>${ans} (шт.)</b> — осталось.`
+        };
+      }
+      // Уровень 2–3: приведение к единице
+      const price = randInt(4, 9), n1 = randInt(3, 8), cost1 = price * n1;
+      let n2 = randInt(4, 9);
+      if (n2 === n1) n2 = (n2 % 6) + 4;
+      const cost2 = price * n2;
+      return {
+        category: 'word', tag: '📖 Цена — количество — стоимость', visual: '<div class="text-4xl">🏆</div>',
+        displayHtml: wordHtml(`За <b>${n1}</b> одинаковых значков заплатили <b>${cost1} р.</b> Сколько таких значков можно купить на <b>${cost2} р.</b>?`),
+        answer: String(n2), options: makeNumOptions(n2, [price, n2 + 1, n2 - 1, n1], 1),
+        hint: `1) Найди цену одного значка (${cost1} : ${n1}). 2) Раздели ${cost2} на цену.`,
+        explain: `1) ${cost1} : ${n1} = ${price} (р.) — цена 1 значка.<br>2) ${cost2} : ${price} = <b>${n2} (значков)</b>.`
+      };
+    }
+
+    function genGeometry(level) {
+      if (level === 1) {
+        const a = randInt(3, 9), b = randInt(2, 8);
+        const askArea = Math.random() < 0.5;
+        const S = a * b, P = (a + b) * 2;
+        if (askArea) {
+          return {
+            category: 'geometry', tag: '📐 Площадь', visual: rectSvg(a, b),
+            displayHtml: wordHtml(`Найди <b>площадь</b> прямоугольника со сторонами <b>${a} см</b> и <b>${b} см</b> (в см²).`),
+            answer: String(S), options: makeNumOptions(S, [P, a + b, S + a], 1),
+            hint: `Площадь прямоугольника равна произведению его сторон: a · b.`,
+            explain: `S = ${a} · ${b} = <b>${S} см²</b>.`
+          };
+        }
+        return {
+          category: 'geometry', tag: '📐 Периметр', visual: rectSvg(a, b),
+          displayHtml: wordHtml(`Найди <b>периметр</b> прямоугольника со сторонами <b>${a} см</b> и <b>${b} см</b> (в см).`),
+          answer: String(P), options: makeNumOptions(P, [S, a + b, P + 2], 1),
+          hint: `Периметр — это сумма всех сторон: (a + b) · 2.`,
+          explain: `P = (${a} + ${b}) · 2 = <b>${P} см</b>.`
+        };
+      }
+      // Уровень 2–3: неизвестная сторона по площади
+      const a = randInt(3, 9), b = randInt(3, 9), S = a * b;
+      return {
+        category: 'geometry', tag: '📐 Неизвестная сторона', visual: rectSvg('?', a, 'дм'),
+        displayHtml: wordHtml(`Площадь прямоугольника равна <b>${S} дм²</b>, а одна из сторон — <b>${a} дм</b>. Чему равна другая сторона (в дм)?`),
+        answer: String(b), options: makeNumOptions(b, [b + 1, b - 1, a], 1),
+        hint: `Раздели площадь (${S}) на известную сторону (${a}).`,
+        explain: `b = ${S} : ${a} = <b>${b} дм</b>.`
+      };
+    }
+
+    function extraQuestion(level,cat){
+      const a=randInt(2,9), b=randInt(2,9), n=randInt(12,90), k=randInt(2,5);
+      let q; const build=(tag,displayHtml,answer,hint,explain,visual='')=>({category:cat,tag,displayHtml,answer:String(answer),options:makeNumOptions(answer),hint,explain,visual});
+      if(cat==='arithmetic'){
+        if(level===1){const total=a*b; q=build('✖️ Умножение',eqHtml(`${a} · ${b} = ${qBox()}`),total,`Представь ${b} одинаковых групп по ${a} предметов.`,`Сложим одинаковые числа: ${Array(b).fill(a).join(' + ')} = ${total}.`, ''); q.learningVisual=`<div class="grid-visual" style="grid-template-columns:repeat(${a},18px)">${'<i></i>'.repeat(total)}</div>`;}
+        else {const x=randInt(100,450),y=randInt(100,450);q=build('➕ Счёт до 1000',eqHtml(`${x} + ${y} = ${qBox()}`),x+y,'Сложи сотни, десятки и единицы отдельно.',`${x} + ${Math.floor(y/100)*100} = ${x+Math.floor(y/100)*100}<br>Прибавим оставшиеся ${y%100}: ${x+y}.`);}
+      }else if(cat==='equations'){const x=n+a;q=build('🔍 Найди неизвестное',eqHtml(`${x} − x = ${a}`),n,'Чтобы найти вычитаемое, из уменьшаемого вычти разность.',`x = ${x} − ${a} = ${n}. Проверка: ${x} − ${n} = ${a}.`);}
+      else if(cat==='word'){const total=a*b;q=build('📖 Деление поровну',wordHtml(`У Вараздата ${total} наклеек. Он разложил их поровну в ${b} конвертов. Сколько наклеек в каждом конверте?`),a,'Раздели общее количество на число конвертов.',`${total} : ${b} = ${a} (наклеек). Проверка: ${a} · ${b} = ${total}.`,'✉️');}
+      else {if(Math.random()<.5){q=build('📏 Единицы длины',wordHtml(`Сколько сантиметров в ${k} дм ${a} см?`),k*10+a,'В одном дециметре 10 сантиметров.',`${k} · 10 + ${a} = ${k*10+a} см.`,'📏');}else{q=build('🍕 Доля числа',wordHtml(`Найди одну ${k===2?'вторую':k===3?'третью':k===4?'четвёртую':'пятую'} часть числа ${a*k}.`),a,`Раздели число на ${k} равных частей.`,`${a*k} : ${k} = ${a}.`);}}
+      return q;
+    }
+    function generateQuestion(forceLevel = null, forceCat = null) {
+      // Если есть задачи в очереди повторения ошибок — возвращаем их через 3 вопроса
+      if (!forceLevel && !forceCat) {
+        state.reviewQueue.forEach(r => r.due--);
+        const idx = state.reviewQueue.findIndex(r => r.due <= 0);
+        if (idx >= 0) {
+          const r = state.reviewQueue.splice(idx, 1)[0];
+          const q = Object.assign({}, r.q, { isReview: true });
+          if (q.kind !== 'cmp') q.options = shuffle(q.options);
+          return q;
+        }
+      }
+
+      const lvl = forceLevel || state.level;
+      const cat = forceCat || (state.mode === 'mixed' ? pickRandom(CATS) : state.mode);
+
+      // 65% шанс взять задачу из богатого проверенного статического банка (для 3-го уровня — 85%)
+      if (Math.random() < 0.35) return extraQuestion(lvl,cat);
+      const pool = STATIC_BANK.filter(q => q.level === lvl && q.category === cat);
+      const staticChance = lvl === 3 ? 0.85 : 0.65;
+      if (pool.length > 0 && Math.random() < staticChance) {
+        let unused = pool.filter(q => !state.usedStaticIds.has(q.id));
+        if (unused.length === 0) {
+          pool.forEach(q => state.usedStaticIds.delete(q.id));
+          unused = pool;
+        }
+        const picked = Object.assign({}, pickRandom(unused));
+        if (!forceLevel && !forceCat) state.usedStaticIds.add(picked.id);
+        picked.options = picked.kind === 'cmp' ? ['>', '<', '='] : shuffle(picked.options);
+        return picked;
+      }
+
+      if (cat === 'arithmetic') return genArithmetic(lvl);
+      if (cat === 'equations') return genEquations(lvl);
+      if (cat === 'word') return genWord(lvl);
+      return genGeometry(lvl);
+    }
+
+    /* =========================================================================
+       10. ИГРОВОЙ ПРОЦЕСС
+       ========================================================================= */
+    const OPTION_STYLES = ['btn-royal', 'btn-indigo', 'btn-teal', 'btn-amber'];
+    let autoTimer = null;
+
+    function cancelAutoNext() {
+      if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
+      el.nextFill.style.transition = 'none';
+      el.nextFill.style.width = '0%';
+    }
+
+    function startAutoNext(ms) {
+      cancelAutoNext();
+      void el.nextFill.offsetWidth;
+      el.nextFill.style.transition = `width ${ms}ms linear`;
+      el.nextFill.style.width = '100%';
+      autoTimer = setTimeout(() => { autoTimer = null; renderQuestion(); }, ms);
+    }
+
+    function renderQuestion() {
+      cancelAutoNext();
+      if (state.session.length >= SESSION_LEN) state.session = [];
+
+      const q = state.current = generateQuestion();
+      state.attempts = 0; state.hinted = false; el.nextQuestionBtn.firstChild.textContent = "Дальше ➡️";
+      state.locked = false;
+
+      el.questionTag.textContent = (q.isReview ? '🔁 Повторим · ' : '') + q.tag;
+      el.questionDisplay.innerHTML = q.displayHtml;
+
+      if (q.visual) {
+        el.questionVisual.innerHTML = q.visual;
+        el.questionVisual.classList.remove('hidden');
+      } else {
+        el.questionVisual.classList.add('hidden');
+      }
+
+      const plain = stripTags(q.displayHtml);
+      q.speakText = plain;
+      el.speakBtn.classList.toggle('hidden', !ruVoice);
+
+      el.postAnswerActions.classList.add('hidden');
+      el.postAnswerActions.classList.remove('flex');
+      el.explanationBox.classList.add('hidden');
+      el.hintBtn.classList.remove('hidden');
+
+      const isCmp = q.kind === 'cmp';
+      el.optionsGrid.className = `grid ${isCmp ? 'grid-cols-3' : 'grid-cols-2'} gap-3 sm:gap-4 mt-1`;
+      el.optionsGrid.innerHTML = '';
+
+      q.options.forEach((val, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.dataset.val = String(val);
+        b.className = `option-btn btn-3d ${OPTION_STYLES[i % 4]} min-h-[66px] sm:min-h-[74px] rounded-2xl ${isCmp ? 'text-4xl sm:text-5xl' : 'text-2xl sm:text-3xl'} font-black flex items-center justify-center px-2`;
+        b.textContent = String(val);
+        b.addEventListener('click', () => handleOptionClick(b));
+        el.optionsGrid.appendChild(b);
+      });
+
+      renderProgress();
+    }
+
+    function handleOptionClick(btn) {
+      if (state.locked || btn.disabled) return;
+      const q = state.current;
+      const chosen = btn.dataset.val;
+
+      if (chosen === String(q.answer)) {
+        finalize(state.attempts === 0 && !state.hinted ? 'first' : 'second');
+        return;
+      }
+
+      state.attempts++;
+      btn.disabled = true;
+      btn.classList.add('btn-option-wrong');
+      buzz(60);
+
+      if (state.attempts === 1) {
+        if (state.streak > 0) { state.streak = 0; updateHeaderUI(); }
+        sounds.wrong();
+        const diff = Math.abs(Number(chosen) - Number(q.answer));
+        if (q.kind === 'cmp') {
+          setHeroMessage('Вараздат, помни: знак открыт к большему числу! Попробуй ещё раз 💡');
+        } else if (!Number.isNaN(diff) && diff === 1) {
+          setHeroMessage('Очень близко, Вараздат — ошибся всего на 1! Проверь ещё раз ⚡');
+        } else if (!Number.isNaN(diff) && diff === 10) {
+          setHeroMessage('Единицы верны, Вараздат! Проверь десятки 🧩');
+        } else {
+          setHeroMessage('Не совсем так, Вараздат! Посмотри подсказку и попробуй снова 💡');
+        }
+        showExplanation(true);
+      } else {
+        finalize('miss');
+      }
+    }
+
+    function finalize(outcome) {
+      state.locked = true;
+      const q = state.current;
+
+      el.optionsGrid.querySelectorAll('.option-btn').forEach(b => {
+        b.disabled = true;
+        if (b.dataset.val === String(q.answer)) b.classList.add('btn-option-correct');
+        else if (!b.classList.contains('btn-option-wrong')) b.classList.add('btn-option-dim');
+      });
+
+      el.hintBtn.classList.add('hidden');
+      el.postAnswerActions.classList.remove('hidden');
+      el.postAnswerActions.classList.add('flex');
+
+      // Статистика, звёзды, серия
+      const s = state.stats[q.category];
+      s.n++; s[outcome]++;
+      if (outcome !== 'miss') state.stars++;
+      if (outcome === 'first') {
+        state.streak++;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+      } else {
+        state.streak = 0;
+      }
+
+      state.session.push(outcome);
+      if (outcome !== 'first' && !q.isReview && state.reviewQueue.length < 5) {
+        state.reviewQueue.push({ q, due: 3 });
+      }
+
+      // Автоматическая адаптация уровня
+      let levelMsg = null;
+      if (state.autoAdapt) {
+        state.recent.push(outcome);
+        if (state.recent.length > 5) state.recent.shift();
+        if (state.level < 2 && state.recent.length === 5 && state.recent.every(o => o === 'first')) {
+          state.level++; state.recent = [];
+          syncPills();
+          levelMsg = state.level === 2
+            ? 'Вараздат, 5 побед подряд! Переходим на Повышенный уровень 🚀'
+            : 'Невероятно, Вараздат! Открыт Олимпиадный уровень 🏆';
+        } else if (state.level > 1 && state.recent.slice(-3).filter(o => o === 'miss').length >= 2) {
+          state.level--; state.recent = [];
+          syncPills();
+          levelMsg = 'Немного закрепим прошлый уровень, Вараздат, а потом снова в бой! 💪';
+        }
+      }
+
+      saveState();
+      updateHeaderUI();
+      renderProgress();
+
+      if (outcome === 'first') { setHeroMessage(pickRandom(CORRECT)); buzz([30, 40, 30]); }
+      else if (outcome === 'second') { setHeroMessage(pickRandom(SECOND_TRY)); buzz(30); }
+      else { setHeroMessage(pickRandom(MISS)); sounds.wrong(); showExplanation(false); }
+      if (levelMsg) setHeroMessage(levelMsg);
+
+      if (state.session.length >= SESSION_LEN) { el.nextQuestionBtn.firstChild.textContent = "Итоги раунда 🏆"; return; }
+
+      if (outcome === 'first' && state.streak > 0 && state.streak % 5 === 0) {
+        sounds.fanfare(); launchConfetti();
+        showModal('🏆🎉⭐', 'Браво, чемпион Вараздат!',
+          `Ты решил ${state.streak} задач подряд с первой попытки! У тебя уже ${state.stars} ⭐`,
+          'Продолжить игру 🚀');
+        return;
+      }
+
+      if (outcome === 'first') {
+        sounds.correct();
+        el.explanationBox.classList.add('hidden');
+        // Переход только по кнопке, без спешки.
+      } else if (outcome === 'second') {
+        sounds.soft();
+      }
+    }
+
+    function showSessionEnd() {
+      const f = state.session.filter(o => o === 'first').length;
+      const sc = state.session.filter(o => o === 'second').length;
+      sounds.fanfare(); launchConfetti();
+      let text = `Из ${SESSION_LEN} вопросов ${f} решено с первой попытки ⭐`;
+      if (sc) text += `, ещё ${sc} — с подсказкой или повторной попытки 💪`;
+      text += '. Отличная тренировка, Вараздат! Сыграем ещё раунд?';
+      showModal('🏆🚀✨', f >= 8 ? 'Блестящий результат, Вараздат!' : 'Хорошая тренировка, Вараздат!', text, 'Ещё 10 вопросов 🚀');
+    }
+
+    function showModal(emoji, title, text, btnText) {
+      cancelAutoNext();
+      el.milestoneEmoji.textContent = emoji;
+      el.milestoneTitle.textContent = title;
+      el.milestoneText.textContent = text;
+      el.closeMilestoneBtn.textContent = btnText;
+      el.milestoneModal.classList.remove('hidden');
+      setTimeout(() => el.closeMilestoneBtn.focus(), 50);
+    }
+
+    function showExplanation(isHint) {
+      if(isHint) state.hinted = true;
+      const q = state.current;
+      el.explanationIcon.textContent = isHint ? '💡' : '📖';
+      el.explanationTitle.textContent = isHint ? 'Подсказка для Вараздата' : 'Подробное объяснение';
+      el.explanationContent.innerHTML = isHint
+        ? `<div class="step">${q.hint}${q.learningVisual || ""}</div>`
+        : `<div class="step">${q.explain}${q.learningVisual || ""}</div><div class="font-black text-emerald-600 text-lg text-center">Ответ: ${q.answer} 🌟</div>`;
+      el.explanationBox.classList.remove('hidden');
+    }
+
+    /* =========================================================================
+       11. ОЗВУЧКА ВОПРОСА (SPEECH SYNTHESIS RU)
+       ========================================================================= */
+    let ruVoice = null;
+    function findVoice() {
+      try {
+        ruVoice = speechSynthesis.getVoices().find(v => /^ru/i.test(v.lang)) || null;
+        if (state.current) el.speakBtn.classList.toggle('hidden', !ruVoice);
+      } catch (e) { ruVoice = null; }
+    }
+    if ('speechSynthesis' in window) {
+      findVoice();
+      try { speechSynthesis.onvoiceschanged = findVoice; } catch (e) {}
+    }
+    el.speakBtn.addEventListener('click', () => {
+      const q = state.current;
+      if (!q || !q.speakText || !ruVoice) return;
+      try {
+        speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(q.speakText);
+        u.voice = ruVoice; u.lang = ruVoice.lang; u.rate = 0.95;
+        speechSynthesis.speak(u);
+      } catch (e) {}
+    });
+
+    /* =========================================================================
+       12. ПАНЕЛЬ ДЛЯ РОДИТЕЛЕЙ
+       ========================================================================= */
+    function renderParentStats() {
+      const rows = CATS.map(c => {
+        const s = state.stats[c];
+        const pct = s.n ? Math.round((s.first / s.n) * 100) : null;
+        return { c, s, pct };
+      });
+      const weak = rows.filter(r => r.s.n >= 3).sort((a, b) => a.pct - b.pct)[0];
+
+      el.parentStats.innerHTML = `
+        <div class="grid grid-cols-2 gap-2 mb-3">
+          <div class="step"><div class="text-xs text-slate-500 font-bold">Всего звёзд</div><div class="font-black text-lg">⭐ ${state.stars}</div></div>
+          <div class="step"><div class="text-xs text-slate-500 font-bold">Лучшая серия</div><div class="font-black text-lg">🔥 ${state.bestStreak}</div></div>
+        </div>
+        <table class="w-full text-sm">
+          <thead><tr class="text-xs text-slate-500 text-left">
+            <th class="py-1 font-extrabold">Раздел</th>
+            <th class="py-1 font-extrabold text-right">Решено</th>
+            <th class="py-1 font-extrabold text-right">С 1-й</th>
+            <th class="py-1 font-extrabold text-right">Ошибки</th>
+          </tr></thead>
+          <tbody>
+            ${rows.map(r => `<tr class="border-t border-blue-100">
+              <td class="py-1.5 pr-2 font-bold">${CAT_NAMES[r.c]}</td>
+              <td class="py-1.5 text-right">${r.s.n}</td>
+              <td class="py-1.5 text-right font-black">${r.pct === null ? '—' : r.pct + '%'}</td>
+              <td class="py-1.5 text-right text-rose-600 font-bold">${r.s.miss}</td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+        ${weak ? `<p class="mt-2.5 text-sm font-extrabold text-rose-700 bg-rose-50 border border-rose-200 rounded-xl p-2.5">Больше всего сложностей вызывает тема: «${CAT_NAMES[weak.c]}» (${weak.pct}% с первой попытки).</p>` : '<p class="mt-2 text-xs text-slate-500">Решите хотя бы по 3 задачи в разделе, чтобы увидеть аналитику.</p>'}
+      `;
+    }
+
+    let pressTimer = null, resetArmed = false;
+    const startPress = () => {
+      clearTimeout(pressTimer);
+      el.parentBtn.textContent = '⏳ Удерживайте…';
+      pressTimer = setTimeout(() => {
+        pressTimer = null;
+        el.parentBtn.textContent = '⚙️ Для родителей';
+        renderParentStats();
+        resetArmed = false;
+        el.resetBtn.textContent = 'Сбросить звёзды и статистику';
+        el.parentModal.classList.remove('hidden');
+      }, 900);
+    };
+    const endPress = () => {
+      if (pressTimer) {
+        clearTimeout(pressTimer); pressTimer = null;
+        el.parentBtn.textContent = '⚙️ Для родителей';
+      }
+    };
+    el.parentBtn.addEventListener('click', () => {renderParentStats(); resetArmed=false; el.parentModal.classList.remove('hidden');});
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => el.parentBtn.addEventListener(ev, endPress));
+    el.parentBtn.addEventListener('contextmenu', e => e.preventDefault());
+    el.closeParentBtn.addEventListener('click', () => el.parentModal.classList.add('hidden'));
+    el.parentModal.addEventListener('click', e => { if (e.target === el.parentModal) el.parentModal.classList.add('hidden'); });
+
+    el.resetBtn.addEventListener('click', () => {
+      if (!resetArmed) {
+        resetArmed = true;
+        el.resetBtn.textContent = 'Точно сбросить? Нажмите ещё раз';
+        return;
+      }
+      resetArmed = false;
+      state.stars = 0; state.streak = 0; state.bestStreak = 0;
+      state.stats = blankStats(); state.recent = []; state.session = []; state.reviewQueue = []; renderQuestion();
+      saveState(); updateHeaderUI(); renderParentStats();
+      el.resetBtn.textContent = 'Статистика сброшена ✓';
+    });
+
+    /* =========================================================================
+       13. ОБРАБОТЧИКИ СОБЫТИЙ
+       ========================================================================= */
+    function syncPills() {
+      document.querySelectorAll('.level-pill').forEach(b => b.classList.toggle('pill-active', Number(b.dataset.level) === state.level));
+      document.querySelectorAll('.mode-pill').forEach(b => b.classList.toggle('pill-active', b.dataset.mode === state.mode));
+    }
+
+    document.querySelectorAll('.level-pill').forEach(btn => btn.addEventListener('click', () => {
+      sounds.click();
+      state.level = Number(btn.dataset.level);
+      state.recent = []; state.reviewQueue = []; state.recent = []; state.session = [];
+      syncPills(); saveState(); renderQuestion();
+    }));
+
+    document.querySelectorAll('.mode-pill').forEach(btn => btn.addEventListener('click', () => {
+      sounds.click();
+      state.mode = btn.dataset.mode;
+      state.reviewQueue = []; state.recent = []; state.session = [];
+      syncPills(); saveState(); renderQuestion();
+    }));
+
+    el.adaptChip.addEventListener('click', () => {
+      sounds.click();
+      state.autoAdapt = !state.autoAdapt;
+      state.recent = [];
+      saveState(); updateHeaderUI();
+    });
+
+    el.hintBtn.addEventListener('click', () => { sounds.click(); setHeroMessage(pickRandom(HINT_MSG)); showExplanation(true); });
+    el.explainBtn.addEventListener('click', () => { sounds.click(); cancelAutoNext(); showExplanation(false); });
+    el.nextQuestionBtn.addEventListener('click', () => { sounds.click(); if(state.session.length >= SESSION_LEN) showSessionEnd(); else renderQuestion(); });
+    el.soundToggleBtn.addEventListener('click', () => {
+      state.soundOn = !state.soundOn; saveState(); updateHeaderUI();
+      if (state.soundOn) sounds.click();
+    });
+    el.closeMilestoneBtn.addEventListener('click', () => {
+      sounds.click(); el.milestoneModal.classList.add('hidden'); renderQuestion();
+    });
+
+    /* =========================================================================
+       14. САМОПРОВЕРКА (SELF-TEST)
+       ========================================================================= */
+    function runSelfTest() {
+      const errors = [];
+      const checkQ = (q, label) => {
+        if (!q || q.answer === undefined || q.answer === null || String(q.answer) === 'NaN') {
+          errors.push(`${label}: некорректный answer (${q && q.answer})`);
+          return;
+        }
+        if (!Array.isArray(q.options) || q.options.length < 3) {
+          errors.push(`${label}: мало вариантов ответа`);
+          return;
+        }
+        const strs = q.options.map(String);
+        if (new Set(strs).size !== strs.length) {
+          errors.push(`${label}: дубликаты в options [${strs.join(', ')}]`);
+        }
+        if (!strs.includes(String(q.answer))) {
+          errors.push(`${label}: answer "${q.answer}" отсутствует в options [${strs.join(', ')}]`);
+        }
+        if (String(q.displayHtml).includes('undefined') || String(q.displayHtml).includes('NaN')) {
+          errors.push(`${label}: NaN/undefined в displayHtml`);
+        }
+      };
+
+      STATIC_BANK.forEach(q => checkQ(q, `STATIC:${q.id}`));
+      for (const lvl of [1, 2, 3]) {
+        for (const cat of CATS) {
+          for (let i = 0; i < 30; i++) {
+            checkQ(generateQuestion(lvl, cat), `GEN:L${lvl}:${cat}#${i}`);
+          }
+        }
+      }
+      console.assert(errors.length === 0, 'Self-test errors:', errors);
+      return { ok: errors.length === 0, checked: STATIC_BANK.length + 3 * 4 * 30, errors };
+    }
+
+    /* =========================================================================
+       15. ИНИЦИАЛИЗАЦИЯ
+       ========================================================================= */
+    loadState();
+    syncPills();
+    updateHeaderUI();
+    initHeroAvatar();
+    setHeroMessage(pickRandom(WELCOME));
+    renderQuestion();
+
+    // Тихая самопроверка при запуске
+    const testResult = runSelfTest();
+    if (location.hash === '#selftest') {
+      window.__varazdat = { state, generateQuestion, runSelfTest, testResult, STATIC_BANK, extraQuestion, genArithmetic, genEquations, genWord, genGeometry };
+      console.info('Varazdat Self-Test:', testResult);
+    }
+  })();
+  </script>
+</body>
+</html>
