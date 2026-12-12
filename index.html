@@ -110,6 +110,8 @@
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
   
 body{padding:12px 0 32px}body>div.relative{max-width:680px;margin:auto;padding:8px 12px;display:flex;flex-direction:column;gap:12px}button{font:inherit;font-weight:800;cursor:pointer;border:1px solid #c7d2fe;border-radius:14px;padding:10px;min-height:44px}button:disabled{cursor:default}header,section,main,footer{position:relative}header,section,main{background:white;border:1px solid #c7d2fe;border-radius:22px;padding:14px;box-shadow:0 4px 14px #1e40af12}header,header>div,section:has(.champion-frame),main>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header>div>div{padding:6px;background:#eef2ff;border-radius:10px}.champion-frame{width:86px;height:86px}.champion-frame>div{width:100%;height:100%;overflow:hidden;border-radius:50%}.champion-frame img,.champion-frame svg{width:100%;height:100%;object-fit:cover}.speech-bubble{flex:1;min-width:150px;padding:10px}.speech-bubble p{margin:6px 0;font-weight:700}.speech-bubble>div{font-size:12px;color:#2563eb}section:has(.level-pill){display:grid;gap:10px}section:has(.level-pill)>div{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.level-pill,.mode-pill{flex:1;background:#eff6ff;font-size:14px}.mode-pill{min-width:85px}.mode-pill span{display:block;font-size:22px}#progressDots{display:flex;gap:4px;flex-wrap:wrap}#progressLabel{font-weight:800}#adaptChip{margin-left:auto}main{display:flex;flex-direction:column;gap:14px}#questionTag{background:#e0e7ff;padding:7px;border-radius:12px;font-weight:800}#questionDisplay{text-align:center;font-size:clamp(20px,5vw,34px);font-weight:800;overflow-wrap:anywhere}#questionDisplay p{font-size:clamp(17px,4vw,21px);text-align:left;line-height:1.5;margin:0;background:#eff6ff;padding:12px;border-radius:14px}#questionVisual{text-align:center;font-size:36px}#questionVisual svg{width:180px;height:100px}#optionsGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#optionsGrid.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.option-btn{min-height:68px;font-size:clamp(22px,5vw,32px)}#postAnswerActions{display:flex;gap:10px;flex-wrap:wrap}#postAnswerActions button{flex:1}#explanationBox{background:#fffbeb;border:1px solid #fbbf24;border-radius:15px;padding:12px;line-height:1.6}#explanationTitle{font-weight:800}#explanationContent{display:grid;gap:8px}footer{text-align:center;font-size:13px;display:grid;gap:8px;justify-items:center}.bg-sparkle{display:none}#milestoneModal,#parentModal{position:fixed;inset:0;background:#0f172a88;z-index:50;display:flex;align-items:center;justify-content:center;padding:14px}#milestoneModal>div,#parentModal>div{background:white;border-radius:22px;padding:20px;width:min(100%,460px);max-height:90vh;overflow:auto;display:grid;gap:10px}#milestoneModal{text-align:center}#milestoneEmoji{font-size:48px}#parentModal label{display:block;padding:12px;border-radius:12px;text-align:center}table{width:100%;font-size:13px;border-collapse:collapse}td,th{padding:6px;text-align:left;border-bottom:1px solid #ddd}#nextFill{display:none}.learning-note{font-size:14px;color:#334155;background:#eff6ff;border-radius:12px;padding:10px;line-height:1.5}.grid-visual{display:inline-grid;gap:3px;padding:6px}.grid-visual i{width:18px;height:18px;background:#60a5fa;border:1px solid #1d4ed8;border-radius:3px}#practiceInput{width:100%;font:inherit;font-size:24px;padding:12px;border:2px solid #93c5fd;border-radius:12px;text-align:center}#practiceForm{display:flex;gap:8px}#practiceForm input{min-width:0}#practiceForm button{flex-shrink:0} @media(max-width:380px){main,section,header{padding:10px}.mode-pill{min-width:72px}.champion-frame{width:65px;height:65px}} 
+
+body{background:radial-gradient(ellipse at 15% 5%,#c7e8ff,transparent 45%),radial-gradient(ellipse at 95% 30%,#e0d7ff,transparent 45%),#edf5ff}body>div.relative{max-width:820px;padding:12px clamp(10px,3vw,24px)}header,section,main{border:2px solid #dbeafe;box-shadow:0 8px 24px #2446a112}main{border-color:#a5b4fc;padding:clamp(14px,3vw,26px)}.champion-frame{width:104px;height:104px;position:relative}.champion-frame svg{display:block}.speech-bubble{min-width:0}.speech-bubble p{font-size:clamp(15px,2.5vw,20px)}section:has(.champion-frame)>div:first-child{position:relative;flex-shrink:0}section:has(.champion-frame)>div:first-child>div:first-child{position:absolute;top:-12px;left:50%;transform:translateX(-50%);z-index:2;font-size:23px}section:has(.level-pill)>div:nth-child(2){display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}.mode-pill{min-width:0;overflow-wrap:anywhere;padding:8px 4px;min-height:64px}.level-pill{min-width:0;padding:8px 3px}.option-btn{border:0;border-radius:18px;min-height:76px}.option-btn:disabled{opacity:1}.btn-option-dim{opacity:.45!important}#questionDisplay{line-height:1.4}#questionDisplay p{border:1px solid #dbeafe}#questionVisual svg{max-width:100%;height:auto;max-height:140px}#questionVisual{overflow-wrap:anywhere}#progressDots{min-width:0}#parentModal>div,#milestoneModal>div{max-height:85dvh}#closeParentBtn{float:right}#parentStats{overflow-x:auto}button:focus-visible{outline:3px solid #0f766e;outline-offset:3px}.step{overflow-wrap:anywhere}#heroFallbackSvg{animation:avatarBob 4s ease-in-out infinite}@keyframes avatarBob{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}@media(max-width:560px){section:has(.level-pill)>div:nth-child(2){grid-template-columns:repeat(3,minmax(0,1fr))}.mode-pill:last-child{grid-column:span 2}.champion-frame{width:78px;height:78px}.level-pill{font-size:12px}#progressLabel{font-size:13px}#adaptChip{margin-left:0}#postAnswerActions button{flex-basis:130px}}@media(max-width:350px){header>div{gap:3px}header>div>div{padding:4px}.champion-frame{width:62px;height:62px}.mode-pill{font-size:12px}.dot{width:9px;height:9px}}@media(prefers-reduced-motion:reduce){#heroFallbackSvg{animation:none}}
 </style>
 </head>
 <body class="relative pb-10">
@@ -146,8 +148,7 @@ body{padding:12px 0 32px}body>div.relative{max-width:680px;margin:auto;padding:8
         <div class="absolute -top-4 left-1/2 -translate-x-1/2 text-2xl sm:text-3xl drop-shadow-sm select-none pointer-events-none z-20">🏆</div>
         <div class="champion-frame w-20 h-20 sm:w-24 sm:h-24 relative">
           <div class="w-full h-full rounded-full overflow-hidden bg-gradient-to-b from-sky-50 to-indigo-100 flex items-center justify-center relative">
-            <img id="heroPhotoImg" src="data:image/webp;base64,UklGRiwFAABXRUJQVlA4WAoAAAAgAAAAfAAAWgAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggPgMAAPAXAJ0BKn0AWwA+nUabSKWkIqgut0nZABOJZQDNpgRMji4R8e/LmfzX2pBbtmtmSdHbdwSWuBqKYk2gmsYBkaK9kwtSvn8uce1Wr32f91tG0xI4Q33QhI6cmblxw0lzbRz1N9F9AfDHLMkMb5Ald6NOWjbCyL2yP+U2Ae8HOjmvmsBWL56QFXNSMqn9KayproorRZAmE1XZvM1d3m4EtKycQ1n++1w32T901JLH2DEOSGnrvWCY4lP0d2TYJreCRNAYpvFvgDYAAP7K1EN8FePfC92s5nUS83rXCpPubkn6opMNUsjIeeKNMk4R37RkEACuF3jxDwZUQCTXcwbxJFp9MxWIPPzEvKoW7dSsn1hRjeBkOEfv3kfmKBLpR90cnb1BTN6RCmLPMxcm9SeHqiyNNygofIuv73Xpkf5sSgnbOna8IFs4Sswc+P/DQkVOJ3ZlKSHhXL7jBzjKh1wHIHAYjrT7/jDa5swnuMKDr9dFWAdoY+rWshawB+xZ/XEAOc3sw0QYmRYZ615U5rdOsVYdb1rFoUg7hLnuJLzeXxRcMtZgcgZPmmNw2zoi63Usrijf5zUFdUvyoMKIZOaRDh6RoLFV6DCaOGcd+QHv4upb2pNGEjPzqqJL1gwoKFEgaeX6jCUDRAsGgWUaRAy8uBk/3MHqIcnxgNhGd0y3ZLql96NdeiUytAgGyKkx48P0Hnf+5TlGBiXcbxBfZyplMBIsrF4a3nIxSEVtCIXPTnXX3V8utXdBVkNB8NIkDdbvStcVW3nBr0LHctkxMkn/pgZiRAiYHaP7bobiFxyqv66nmwhSXFuNm5W9U90AxBOboJoWAfZHBBJB2Kf5h4Qsj4JreTE41QyAuxl6IFwSpU4Ohq2yxeV20Wg7pwmHclWDZ8c8melMCAv++OCx0kOHOaSXtr3oBC83D2AdSOjKorsiZi+M0azC4oi2WApUBdEKORNNBl/kKGhpt7oSMRN5qVPQu+X2Zl2SzG29+6zMeyKrtetusvA0TBQ29nOMZkD2HzBmMImU551IY5aLua1k5oaj5kPEqvTED9NfmRox0xY//FqHrf/CYPuERhNm9Fm1E0Lx66UHqnXYA8XzIAAA" alt="Вараздат" class="w-full h-full object-cover" />
-            <!-- SVG-портрет-заглушка улыбающегося мальчика с тёмными короткими волосами в белой рубашке -->
+            <!-- Мультяшный герой -->
             <svg id="heroFallbackSvg" viewBox="0 0 120 120" class="w-full h-full hidden" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <defs>
                 <linearGradient id="bgSky" x1="0" y1="0" x2="0" y2="1">
@@ -157,7 +158,7 @@ body{padding:12px 0 32px}body>div.relative{max-width:680px;margin:auto;padding:8
               </defs>
               <rect width="120" height="120" fill="url(#bgSky)"/>
               <!-- Белая рубашка с воротничком -->
-              <path d="M20 120 C24 92, 40 84, 60 84 C80 84, 96 92, 100 120 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+              <path d="M20 120 C24 92, 40 84, 60 84 C80 84, 96 92, 100 120 Z" fill="#2563eb" stroke="#1e40af" stroke-width="2"/>
               <path d="M46 84 L60 99 L74 84" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linejoin="round"/>
               <path d="M46 84 L54 96 L60 91 L66 96 L74 84" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
               <circle cx="60" cy="105" r="2" fill="#94a3b8"/>
@@ -271,9 +272,6 @@ body{padding:12px 0 32px}body>div.relative{max-width:680px;margin:auto;padding:8
         </div>
         <div id="parentStats" class="text-sm text-slate-800"></div>
         <div class="flex flex-col gap-2 pt-2 border-t border-blue-100">
-          <label for="photoUploadInput" class="btn-3d btn-royal min-h-[48px] rounded-2xl font-extrabold text-sm flex items-center justify-center gap-2 cursor-pointer">📷 Загрузить фото Вараздата</label>
-          <input id="photoUploadInput" type="file" accept="image/*" class="hidden" />
-          <p class="text-xs text-slate-500">Фото обрезается в квадрат 256×256 и хранится только в браузере этого устройства.</p>
           <button id="resetBtn" type="button" class="min-h-[44px] rounded-2xl border-2 border-rose-200 text-rose-700 font-extrabold text-sm hover:bg-rose-50">Сбросить звёзды и статистику</button>
         </div>
       </div>
@@ -281,7 +279,7 @@ body{padding:12px 0 32px}body>div.relative{max-width:680px;margin:auto;padding:8
 
     <footer class="text-center text-xs text-slate-500 font-bold pt-1 flex flex-col items-center gap-2">
       <span>Создано для чемпиона Вараздата · 3 класс · тренировка и повторение 🚀🏆</span>
-      <button id="parentBtn" type="button" class="min-h-[36px] px-3 rounded-xl border border-blue-200 bg-white/80 text-slate-700 font-extrabold select-none" style="touch-action:none">⚙️ Для родителей</button>
+      <button id="parentBtn" type="button" class="min-h-[36px] px-3 rounded-xl border border-blue-200 bg-white/80 text-slate-700 font-extrabold select-none" >⚙️ Для родителей</button>
     </footer>
   </div>
 
@@ -358,7 +356,7 @@ body{padding:12px 0 32px}body>div.relative{max-width:680px;margin:auto;padding:8
     const $ = id => document.getElementById(id);
     const el = {
       starsCount: $('starsCount'), streakCount: $('streakCount'), rankBadge: $('rankBadge'), soundToggleBtn: $('soundToggleBtn'),
-      heroPhotoImg: $('heroPhotoImg'), heroFallbackSvg: $('heroFallbackSvg'), photoUploadInput: $('photoUploadInput'), heroMessage: $('heroMessage'),
+      heroFallbackSvg: $('heroFallbackSvg'), heroMessage: $('heroMessage'),
       questionTag: $('questionTag'), questionVisual: $('questionVisual'), questionDisplay: $('questionDisplay'), optionsGrid: $('optionsGrid'),
       hintBtn: $('hintBtn'), speakBtn: $('speakBtn'), postAnswerActions: $('postAnswerActions'), explainBtn: $('explainBtn'),
       nextQuestionBtn: $('nextQuestionBtn'), nextFill: $('nextFill'),
@@ -458,42 +456,7 @@ body{padding:12px 0 32px}body>div.relative{max-width:680px;margin:auto;padding:8
     /* =========================================================================
        5. ФОТО ВАРАЗДАТА (с обрезкой 256×256 JPEG)
        ========================================================================= */
-    function showHeroPhoto(src) {
-      el.heroPhotoImg.src = src;
-      el.heroPhotoImg.classList.remove('hidden');
-      el.heroFallbackSvg.classList.add('hidden');
-    }
-
-    function initHeroAvatar() {
-      try {
-        const saved = localStorage.getItem(PHOTO_KEY);
-        if (saved) { showHeroPhoto(saved); return; }
-      } catch (e) {}
-      el.heroPhotoImg.onload = () => { el.heroPhotoImg.classList.remove('hidden'); el.heroFallbackSvg.classList.add('hidden'); };
-      el.heroPhotoImg.onerror = () => { el.heroPhotoImg.classList.add('hidden'); el.heroFallbackSvg.classList.remove('hidden'); };
-      if (el.heroPhotoImg.complete && el.heroPhotoImg.naturalWidth > 0) el.heroPhotoImg.onload();
-    }
-
-    el.photoUploadInput.addEventListener('change', evt => {
-      const file = evt.target.files && evt.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = e => {
-        const img = new Image();
-        img.onload = () => {
-          const S = 256, side = Math.min(img.width, img.height);
-          const c = document.createElement('canvas'); c.width = S; c.height = S;
-          c.getContext('2d').drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, S, S);
-          const url = c.toDataURL('image/jpeg', 0.85);
-          showHeroPhoto(url);
-          try { localStorage.setItem(PHOTO_KEY, url); } catch (err) {}
-          setHeroMessage('Отличное фото, чемпион Вараздат! 🏆🚀');
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-      evt.target.value = '';
-    });
+    function initHeroAvatar() { try { localStorage.removeItem(PHOTO_KEY); } catch(e) {} }
 
     /* =========================================================================
        6. РЕПЛИКИ И УТИЛИТЫ
@@ -556,7 +519,7 @@ body{padding:12px 0 32px}body>div.relative{max-width:680px;margin:auto;padding:8
 
     function renderProgress() {
       const done = state.session.length;
-      el.progressLabel.textContent = `Вопрос ${Math.min(done + 1, SESSION_LEN)} / ${SESSION_LEN}`;
+      el.progressLabel.textContent = `Вопрос ${Math.min(done + (state.locked ? 0 : 1), SESSION_LEN)} / ${SESSION_LEN}`;
       let h = '';
       for (let i = 0; i < SESSION_LEN; i++) {
         const r = state.session[i];
@@ -1317,7 +1280,7 @@ body{padding:12px 0 32px}body>div.relative{max-width:680px;margin:auto;padding:8
         } else if (!Number.isNaN(diff) && diff === 1) {
           setHeroMessage('Очень близко, Вараздат — ошибся всего на 1! Проверь ещё раз ⚡');
         } else if (!Number.isNaN(diff) && diff === 10) {
-          setHeroMessage('Единицы верны, Вараздат! Проверь десятки 🧩');
+          setHeroMessage('Проверь десятки и ход вычислений 🧩');
         } else {
           setHeroMessage('Не совсем так, Вараздат! Посмотри подсказку и попробуй снова 💡');
         }
@@ -1328,6 +1291,7 @@ body{padding:12px 0 32px}body>div.relative{max-width:680px;margin:auto;padding:8
     }
 
     function finalize(outcome) {
+      if(state.locked) return;
       state.locked = true;
       const q = state.current;
 
@@ -1430,7 +1394,7 @@ body{padding:12px 0 32px}body>div.relative{max-width:680px;margin:auto;padding:8
       el.explanationTitle.textContent = isHint ? 'Подсказка для Вараздата' : 'Подробное объяснение';
       el.explanationContent.innerHTML = isHint
         ? `<div class="step">${q.hint}${q.learningVisual || ""}</div>`
-        : `<div class="step">${q.explain}${q.learningVisual || ""}</div><div class="font-black text-emerald-600 text-lg text-center">Ответ: ${q.answer} 🌟</div>`;
+        : `<div class="step">${q.explain}${q.learningVisual || ""}</div><div class="font-black text-emerald-600 text-lg text-center">Ответ: ${String(q.answer).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")} 🌟</div>`;
       el.explanationBox.classList.remove('hidden');
     }
 
@@ -1570,7 +1534,7 @@ body{padding:12px 0 32px}body>div.relative{max-width:680px;margin:auto;padding:8
       if (state.soundOn) sounds.click();
     });
     el.closeMilestoneBtn.addEventListener('click', () => {
-      sounds.click(); el.milestoneModal.classList.add('hidden'); renderQuestion();
+      sounds.click(); el.milestoneModal.classList.add('hidden'); if(state.session.length >= SESSION_LEN) renderQuestion(); else el.nextQuestionBtn.focus();
     });
 
     /* =========================================================================
